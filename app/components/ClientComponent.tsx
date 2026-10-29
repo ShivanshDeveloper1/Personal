@@ -1,9 +1,8 @@
 "use client";
-import React, { useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import {
-  FaWhatsapp,
   FaMapMarkerAlt,
   FaArrowRight,
   FaCheckCircle,
@@ -11,15 +10,12 @@ import {
   FaRocket,
   FaShieldAlt,
   FaClock,
-  FaPhone,
 } from "react-icons/fa";
 import { locations } from "@/data/locations";
-import FounderSection from "./(service)/FounderSection";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { ArrowRight, Star } from "lucide-react";
 import FeaturedProject from "./(location)/FeaturedProject";
-import Testimonials from "./Testimonials";
 import Pricing from "./(location)/Pricing";
 import TechnologyUsed from "./(location)/TechnologyUsed";
 
@@ -27,8 +23,6 @@ import TechnologyUsed from "./(location)/TechnologyUsed";
 const scrollToForm = () => {
   document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth" });
 };
-
-const WA_LINK = "https://wa.me/917618550475";
 
 // ─── FADE-UP WRAPPER ────────────────────────────────────────────────────────
 const FadeUp = ({ children, delay = 0, className = "" }) => (
@@ -46,18 +40,18 @@ const FadeUp = ({ children, delay = 0, className = "" }) => (
 // ═══════════════════════════════════════════════════════════════════════════
 // 1. HERO
 // ═══════════════════════════════════════════════════════════════════════════
-const LocationUI = ({ data = {} }) => {
-  const router = useRouter()
+const LocationUI = ({ data = {} }: { data?: any }) => {
+  const router = useRouter();
 
   // Dynamic values with static fallbacks (Defaults to "India")
-  const city = data.city || "India"
+  const city = data.city || "India";
   const description =
     data.description ||
-    "Crafting high-performing, modern web applications, custom platforms, and fast digital experiences tailored for business growth."
-  const primaryKeyword = data.seo?.primaryKeyword || "Web Developer in India"
+    "Hire a freelance web developer in India for fast, SEO-friendly business websites, custom e-commerce stores, and full-stack Next.js & React web applications tailored to grow your business.";
+  const primaryKeyword = data.seo?.primaryKeyword || "Freelance Web Developer in India";
 
   return (
-    <main className="">
+    <div className="">
       <div className="min-h-screen flex flex-col font-inter justify-center bg-white dark:bg-[#0f172a] text-slate-900 dark:text-slate-100 transition-colors py-12">
         <div className="max-w-7xl mx-auto px-4 md:px-12 py-16 md:py-24 flex flex-col md:flex-row items-center gap-12">
           
@@ -94,21 +88,21 @@ const LocationUI = ({ data = {} }) => {
                     width={40}
                     height={40}
                     src="/Suite.png"
-                    alt="Client"
+                    alt="Business Website Client"
                     className="inline-block h-10 w-10 rounded-full ring-2 ring-white dark:ring-slate-900 object-cover"
                   />
                   <Image
                     width={40}
                     height={40}
                     src="https://plus.unsplash.com/premium_photo-1691030254390-aa56b22e6a45?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                    alt="Client"
+                    alt="Startup Web Development Client"
                     className="inline-block h-10 w-10 rounded-full ring-2 ring-white dark:ring-slate-900 object-cover"
                   />
                   <Image
                     width={40}
                     height={40}
                     src="https://plus.unsplash.com/premium_photo-1691030255048-0880e06d3b81?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                    alt="Client"
+                    alt="E-Commerce Development Client"
                     className="inline-block h-10 w-10 rounded-full ring-2 ring-white dark:ring-slate-900 object-cover"
                   />
                 </div>
@@ -158,7 +152,7 @@ const LocationUI = ({ data = {} }) => {
                 height={450}
                 width={450}
                 src={data.images?.[0] || '/Personal_Image.jpeg'}
-                alt={primaryKeyword}
+                alt={`${primaryKeyword} - Shivansh Singh`}
                 className="relative object-cover object-top rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full h-[400px]"
                 priority
               />
@@ -172,9 +166,9 @@ const LocationUI = ({ data = {} }) => {
   
       <Pricing />
      
-    </main>
-  )
-}
+    </div>
+  );
+};
 
 // ═══════════════════════════════════════════════════════════════════════════
 // 2. WHY US — 3 TRUST PILLARS
@@ -423,9 +417,9 @@ function LocationServices() {
                 <div className="h-44 relative overflow-hidden bg-gray-200 dark:bg-gray-700">
                   <img
                     src={loc.images?.[0]}
-                    alt={`Web design services in ${loc.city}`}
+                    alt={`Web developer in ${loc.city} - website development services`}
                     className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
-                    onError={(e) => {
+                    onError={(e: any) => {
                       e.target.src =
                         "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80";
                     }}
@@ -457,161 +451,15 @@ function LocationServices() {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 6. CONTACT FORM
-// ═══════════════════════════════════════════════════════════════════════════
-// function ContactForm() {
-//   const [submitted, setSubmitted] = useState(false);
-
-//   const handleSubmit = (e) => {
-//     e.preventDefault();
-//     const fd = new FormData(e.target);
-//     const text = encodeURIComponent(
-//       `🙏 Hello Shivansh!\n\nName: ${fd.get("name")}\nCity: ${fd.get("city")}\nService: ${fd.get("interested")}\nMessage: ${fd.get("message")}\n\nSent via website.`
-//     );
-//     window.open(`${WA_LINK}?text=${text}`, "_blank");
-//     setSubmitted(true);
-//   };
-
-//   return (
-//     <section id="contact-form" className="py-20 px-5 bg-white dark:bg-[#0a0f1e]">
-//       <FadeUp className="text-center mb-10">
-//         <h2 className="text-3xl md:text-4xl font-black text-gray-900 dark:text-white">
-//           Let's Build Your Website Today
-//         </h2>
-//         <p className="mt-3 text-gray-500 dark:text-slate-400">
-//           Fill the form — get a response within <strong className="text-gray-700 dark:text-white">2 hours</strong> on WhatsApp.
-//         </p>
-//       </FadeUp>
-
-//       <div className="mx-auto max-w-5xl rounded-2xl overflow-hidden shadow-2xl flex flex-col md:flex-row border border-gray-100 dark:border-white/8">
-//         {/* left panel */}
-//         <div className="md:w-5/12 bg-gradient-to-br from-blue-700 to-blue-900 p-8 md:p-10 text-white flex flex-col justify-between gap-8">
-//           <div className="space-y-5">
-//             <h3 className="text-2xl font-black leading-snug">Ready to grow?<br />Let's talk.</h3>
-//             <p className="text-blue-100 text-sm leading-relaxed">
-//               Whether it's your first website or a full digital revamp — I'll help you get it right, fast.
-//             </p>
-//             {[
-//               ["📍", "Saharanpur, UP — Serving all India"],
-//               ["⏰", "Reply within 2 hours, Mon–Sat"],
-//               ["💳", "EMI available on all plans"],
-//             ].map(([icon, text]) => (
-//               <div key={text} className="flex items-start gap-2.5 text-sm text-blue-100">
-//                 <span>{icon}</span>
-//                 <span>{text}</span>
-//               </div>
-//             ))}
-//           </div>
-//           <a
-//             href={WA_LINK}
-//             target="_blank"
-//             rel="noopener noreferrer"
-//             className="flex items-center justify-center gap-2 rounded-xl bg-[#25D366] py-4 font-bold text-white text-sm hover:bg-[#1ebe5d] transition-colors"
-//           >
-//             <FaWhatsapp size={20} /> Direct WhatsApp Chat
-//           </a>
-//         </div>
-
-//         {/* form */}
-//         <form
-//           onSubmit={handleSubmit}
-//           className="md:w-7/12 p-8 md:p-10 bg-gray-50 dark:bg-[#0d1527] space-y-5"
-//         >
-//           {submitted ? (
-//             <div className="h-full flex flex-col items-center justify-center text-center gap-3 py-10">
-//               <FaCheckCircle className="text-green-500" size={40} />
-//               <p className="text-xl font-black text-gray-900 dark:text-white">WhatsApp खुल गया!</p>
-//               <p className="text-sm text-gray-500 dark:text-slate-400">Send the message — I'll reply within 2 hours.</p>
-//             </div>
-//           ) : (
-//             <>
-//               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-//                 {[["name", "Your Name *", "text"], ["city", "Your City *", "text"]].map(([name, ph, type]) => (
-//                   <input
-//                     key={name}
-//                     name={name}
-//                     type={type}
-//                     placeholder={ph}
-//                     required
-//                     className="w-full rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 px-4 py-3.5 text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
-//                   />
-//                 ))}
-//               </div>
-//               <select
-//                 name="interested"
-//                 className="w-full rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 px-4 py-3.5 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
-//               >
-//                 <option>Business Website — ₹11,999</option>
-//                 <option>E-Commerce Store — ₹24,999</option>
-//                 <option>Local SEO Package — ₹5,999/mo</option>
-//                 <option>I need a custom quote</option>
-//               </select>
-//               <textarea
-//                 name="message"
-//                 rows={3}
-//                 placeholder="Briefly describe your business (optional)"
-//                 className="w-full rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 px-4 py-3.5 text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition resize-none"
-//               />
-//               <button
-//                 type="submit"
-//                 className="w-full rounded-xl bg-blue-600 hover:bg-blue-700 py-4 font-black text-white text-sm transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-blue-500/25"
-//               >
-//                 🚀 Send Enquiry via WhatsApp
-//               </button>
-//               <p className="text-center text-xs text-gray-400 dark:text-slate-500">
-//                 No spam. No cold calls. Just a friendly reply from Shivansh.
-//               </p>
-//             </>
-//           )}
-//         </form>
-//       </div>
-//     </section>
-//   );
-// }
-
-// ═══════════════════════════════════════════════════════════════════════════
-// 7. STICKY CTA BAR (mobile)
-// ═══════════════════════════════════════════════════════════════════════════
-// function StickyBar() {
-//   return (
-//     <div className="fixed bottom-0 inset-x-0 z-50 md:hidden flex gap-3 p-3 bg-white/90 dark:bg-[#0a0f1e]/90 backdrop-blur border-t border-gray-200 dark:border-white/10 shadow-2xl">
-//       <a
-//         href={WA_LINK}
-//         target="_blank"
-//         rel="noopener noreferrer"
-//         className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-[#25D366] py-3.5 font-bold text-white text-sm"
-//       >
-//         <FaWhatsapp size={18} /> WhatsApp
-//       </a>
-//       <button
-//         onClick={scrollToForm}
-//         className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-blue-600 py-3.5 font-bold text-white text-sm"
-//       >
-//         <FaRocket size={16} /> Get Quote
-//       </button>
-//     </div>
-//   );
-// }
-
-// ═══════════════════════════════════════════════════════════════════════════
 // EXPORT
 // ═══════════════════════════════════════════════════════════════════════════
 export default function ServicesUI() {
   return (
     <div className="min-h-screen font-sans bg-white dark:bg-[#0a0f1e] text-gray-900 dark:text-white transition-colors pb-16 md:pb-0">
-      {/* <Hero /> */}
-
-         <LocationUI />
-
-   
-    
+      <LocationUI />
       <Reviews />
-     
       <LocationServices />
-
-       <TechnologyUsed />
-
-
+      <TechnologyUsed />
     </div>
   );
 }

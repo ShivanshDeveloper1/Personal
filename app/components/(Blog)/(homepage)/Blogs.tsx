@@ -6,6 +6,19 @@ import { motion } from "framer-motion";
 import { fadeInUp, staggerContainer, cardHoverSmall } from "@/utils/animations";
 
 export default function Blogs({ content = [] }: { content: any[] }) {
+  // ✨ Helper: format date consistently across server and client to prevent hydration mismatch
+  const formatDate = (dateInput?: string) => {
+    if (!dateInput) return "";
+    const date = new Date(dateInput);
+    if (isNaN(date.getTime())) return dateInput;
+    return date.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      timeZone: "UTC",
+    });
+  };
+
   // ✨ Helper: shorten long text safely
   const truncateText = (text = "", limit = 12) => {
     const words = text.split(" ");
@@ -70,9 +83,12 @@ export default function Blogs({ content = [] }: { content: any[] }) {
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.3 }}
               >
-                <span className="flex items-center hover:text-blue-500 transition-colors cursor-default">
+                <span
+                  suppressHydrationWarning
+                  className="flex items-center hover:text-blue-500 transition-colors cursor-default"
+                >
                   <FaCalendarAlt className="mr-2" />
-                  {new Date(blog.post.metadata.publishDate).toLocaleDateString()}
+                  {formatDate(blog.post.metadata.publishDate)}
                 </span>
 
                 <span className="flex items-center hover:text-blue-500 transition-colors cursor-default">
@@ -89,7 +105,6 @@ export default function Blogs({ content = [] }: { content: any[] }) {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.4 }}
         >
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
             <Link

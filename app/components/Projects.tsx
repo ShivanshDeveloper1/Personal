@@ -20,7 +20,7 @@ const FeaturedProject = () => {
   const router = useRouter()
 
   return (
-    <main className="max-w-7xl md:px-12 px-4 mx-auto min-h-screen py-12">
+    <section className="max-w-7xl md:px-12 px-4 mx-auto min-h-screen py-12">
       
       {/* Header Section */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-10">
@@ -46,7 +46,7 @@ const FeaturedProject = () => {
 
           return (
             <div 
-              key={project.id || index} 
+              key={project.slug || index} 
               className="group flex flex-col cursor-pointer"
               onClick={() => window.open(project.demoLink, "_blank")}
             >
@@ -68,7 +68,7 @@ const FeaturedProject = () => {
                 <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl border border-white/20 bg-white dark:bg-gray-900">
                   <Image
                     src={project.image}
-                    alt={project.title || 'Project Screenshot'}
+                    alt={`${project.title} - Web Development Project by Shivansh Singh`}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
@@ -141,7 +141,7 @@ const FeaturedProject = () => {
           )
         })}
       </div>
-    </main>
+    </section>
   )
 }
 

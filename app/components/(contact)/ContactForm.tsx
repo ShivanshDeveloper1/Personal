@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaInstagram } from "react-icons/fa";
 import { motion } from "framer-motion";
 import {
@@ -75,7 +76,15 @@ export default function ContactClient() {
           <motion.div {...fadeInUp}>
             <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">Get a Free Strategy Consultation</h2>
             <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-              Searching for the best website developer in <strong>Saharanpur, Haridwar, Dehradun, Roorkee, or Yamunanagar</strong>? Whether you need a secure custom e-commerce application, automated management portals for educational coaching setups, localized high-performance business sites, or programmatic SEO structures, reach out today.
+              Searching for a freelance website developer across India or in <strong>Saharanpur, Haridwar, Dehradun, Roorkee, or Yamunanagar</strong>? Whether you need{" "}
+              <Link href="/service/web-development" className="text-blue-600 dark:text-blue-400 hover:underline font-medium">
+                custom website development
+              </Link>
+              , a secure e-commerce store, automated management portals for coaching institutes, or want to review my{" "}
+              <Link href="/projects" className="text-blue-600 dark:text-blue-400 hover:underline font-medium">
+                completed web development projects
+              </Link>
+              , reach out today.
             </p>
           </motion.div>
 
@@ -144,6 +153,7 @@ export default function ContactClient() {
               href="https://www.instagram.com/shivanshdeveloper"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Review Shivansh Singh's web development portfolio content on Instagram (@shivanshdeveloper)"
               whileHover={{ scale: 1.03, y: -2 }}
               whileTap={{ scale: 0.97 }}
               initial={{ opacity: 0, y: 15 }}
@@ -189,7 +199,6 @@ export default function ContactClient() {
                 onChange={handleChange}
                 required
                 className="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all outline-none"
-               
               />
             </motion.div>
 
@@ -205,7 +214,6 @@ export default function ContactClient() {
                 onChange={handleChange}
                 required
                 className="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all outline-none"
-               
               />
             </motion.div>
 
@@ -221,7 +229,6 @@ export default function ContactClient() {
                 required
                 rows={5}
                 className="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all outline-none resize-none"
-               
               />
             </motion.div>
 
@@ -257,22 +264,20 @@ export default function ContactClient() {
           </motion.form>
         </motion.div>
       </div>
-<div className="max-w-7xl mx-auto w-full py-12">
-  <div className="w-full h-[450px] rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 shadow-lg">
-    <iframe
-      title="Shivansh Web Developer Location - Saharanpur"
-      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6915.403415667208!2d77.5216189935791!3d29.930488600000007!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390e954345af37a5%3A0xa26bbf1673e9cd90!2sShivansh%20-%20Web%20Developer!5e0!3m2!1sen!2sin!4v1788761558055!5m2!1sen!2sin"
-      width="100%"
-      height="100%"
-      style={{ border: 0 }}
-      allowFullScreen
-      loading="lazy"
-      referrerPolicy="no-referrer-when-downgrade"
-    />
-  </div>
-</div>
-
-
+      <div className="max-w-7xl mx-auto w-full py-12">
+        <div className="w-full h-[450px] rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 shadow-lg">
+          <iframe
+            title="Shivansh Web Developer Location - Saharanpur"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6915.403415667208!2d77.5216189935791!3d29.930488600000007!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390e954345af37a5%3A0xa26bbf1673e9cd90!2sShivansh%20-%20Web%20Developer!5e0!3m2!1sen!2sin!4v1788761558055!5m2!1sen!2sin"
+            width="100%"
+            height="100%"
+            style={{ border: 0 }}
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
+      </div>
     </div>
   );
 }

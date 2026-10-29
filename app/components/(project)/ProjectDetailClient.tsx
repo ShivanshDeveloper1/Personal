@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
 import { AnimatePresence, easeOut, motion } from "framer-motion";
-import { Project } from "@/contents/projects";
+import { Project } from "@/types";
 
 interface Props {
   project: Project;
@@ -25,18 +25,18 @@ export default function ProjectDetailClient({ project }: Props) {
       : "Production Work";
 
   return (
-    <motion.main
+    <motion.div
       initial={{ y: 60, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: easeOut }}
-   className="max-w-6xl mx-auto flex flex-col space-y-12 px-6 pb-6 pt-28 md:pt-32 min-h-screen transition-colors duration-300 light:bg-stone-50 light:text-gray-900 dark:text-gray-100"
+      className="max-w-6xl mx-auto flex flex-col space-y-12 px-6 pb-6 pt-28 md:pt-32 min-h-screen transition-colors duration-300 light:bg-stone-50 light:text-gray-900 dark:text-gray-100"
     >
       {/* Header Section */}
       <div className="flex flex-col space-y-6">
-      <Link
-  href="/projects"
-  className="flex gap-2 items-center text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-purple-300 transition-colors w-fit group"
->
+        <Link
+          href="/projects"
+          className="flex gap-2 items-center text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-purple-300 transition-colors w-fit group"
+        >
           <ChevronLeft
             size={20}
             className="group-hover:-translate-x-1 transition-transform"
@@ -182,11 +182,18 @@ export default function ProjectDetailClient({ project }: Props) {
 
       {/* Freelance CTA Section for Lead Generation */}
       <div className="mt-12 p-8 rounded-2xl bg-gradient-to-r from-purple-900/20 via-zinc-900 to-black border border-purple-500/20 text-center space-y-4">
-        <h3 className="text-2xl font-bold text-white">
+        <h2 className="text-2xl font-bold text-white">
           Need a Custom Web Application for Your Business?
-        </h3>
+        </h2>
         <p className="text-zinc-400 max-w-xl mx-auto text-sm">
-          Shivansh Singh helps businesses in Saharanpur, Dehradun, and worldwide build high-performance Next.js and MERN stack applications.
+          Shivansh Singh helps businesses across India and in Saharanpur &amp; Dehradun build high-performance{" "}
+          <Link
+            href="/service/web-development"
+            className="text-purple-400 hover:text-purple-300 underline underline-offset-2"
+          >
+            Next.js, e-commerce, and MERN stack websites
+          </Link>
+          .
         </p>
         <div>
           <Link
@@ -197,6 +204,6 @@ export default function ProjectDetailClient({ project }: Props) {
           </Link>
         </div>
       </div>
-    </motion.main>
+    </motion.div>
   );
 }

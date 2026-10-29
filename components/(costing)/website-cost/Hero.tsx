@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Cost, OtherService, CostItem } from "@/data/website-cost/service";
+import { Cost, OtherService, CostItem, websiteCostFaqs } from "@/data/website-cost/service";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 
 const MotionLink = motion(Link);
@@ -54,7 +54,7 @@ export default function HeroAnimation() {
     selectedServices.reduce((sum, service) => sum + service.Price, 0);
 
   return (
-    <main className="bg-slate-50 dark:bg-slate-950 min-h-screen text-slate-900 dark:text-slate-100 transition-colors duration-300 mt-6">
+    <div className="bg-slate-50 dark:bg-slate-950 min-h-screen text-slate-900 dark:text-slate-100 transition-colors duration-300 mt-6">
       {/* HERO SECTION */}
       <motion.div
         variants={containerVariants}
@@ -67,16 +67,17 @@ export default function HeroAnimation() {
             variants={itemVariants}
             className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-slate-900 dark:text-white"
           >
-         <span className="font-bolder bg-gradient-to-r from-yellow-600 via-yellow-400 to bg-yellow-800  bg-clip-text text-transparent  ">2026</span>   Website Cost Calculator India
+            <span className="font-bolder bg-gradient-to-r from-yellow-600 via-yellow-400 to bg-yellow-800 bg-clip-text text-transparent">
+              2026
+            </span>{" "}
+            Website Cost Calculator India
           </motion.h1>
 
           <motion.p
             variants={itemVariants}
             className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-xl leading-relaxed"
           >
-            Estimate your web development cost in Saharanpur, UP, and major
-            Indian cities. Calculate accurate pricing for website design,
-            custom functionality, e-commerce, and maintenance.
+            Estimate your website development cost in India instantly. Calculate transparent freelance web developer pricing for business websites, e-commerce stores, WordPress, and custom Next.js &amp; MERN stack applications.
           </motion.p>
 
           <motion.div variants={itemVariants}>
@@ -98,7 +99,7 @@ export default function HeroAnimation() {
             className="relative w-full aspect-[4/3] max-w-lg md:max-w-none"
           >
             <Image
-              alt="Website Cost Calculator India - Web Development Pricing Tool"
+              alt="Website Cost Calculator India - Freelance Web Development Pricing Tool"
               src="/Cost_Calculator/calculator.png"
               fill
               priority
@@ -120,7 +121,7 @@ export default function HeroAnimation() {
                 What are you looking for?
               </h2>
               <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                Choose your website type and optional services.
+                Choose your website type and optional services to calculate your estimated project budget.
               </p>
             </div>
 
@@ -163,7 +164,6 @@ export default function HeroAnimation() {
                           <p className={`font-semibold text-slate-900 dark:text-slate-100 ${isSelected ? "text-primary dark:text-primary" : ""}`}>
                             {it.title}
                           </p>
-                          
                         </div>
                       </div>
                     );
@@ -204,7 +204,6 @@ export default function HeroAnimation() {
                           <p className="font-medium text-slate-900 dark:text-slate-100 text-sm truncate">
                             {it.title}
                           </p>
-                         
                         </div>
 
                         {isSelected && (
@@ -275,13 +274,92 @@ export default function HeroAnimation() {
 
             <Link
               href={'/contact'}
-              className="w-full block mt-6 py-3.5 px-4 rounded-xl bg-primary hover:bg-primary/90 disabled:bg-slate-200 dark:disabled:bg-slate-800 disabled:text-slate-400 dark:disabled:text-slate-600 text-white font-semibold transition-all shadow-md shadow-blue-500/10 cursor-pointer disabled:cursor-not-allowed"
+              className="w-full block text-center mt-6 py-3.5 px-4 rounded-xl bg-primary hover:bg-primary/90 disabled:bg-slate-200 dark:disabled:bg-slate-800 disabled:text-slate-400 dark:disabled:text-slate-600 text-white font-semibold transition-all shadow-md shadow-blue-500/10 cursor-pointer disabled:cursor-not-allowed"
             >
               Get Detailed Quote
             </Link>
           </div>
         </div>
       </section>
-    </main>
+
+      {/* AEO & GEO WEBSITE DEVELOPMENT COST BREAKDOWN SECTION */}
+      <section className="py-16 px-4 sm:px-6 md:px-14 max-w-7xl mx-auto space-y-12">
+        <div className="space-y-4 max-w-3xl">
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            Website Development Cost in India (Complete 2026 Price Breakdown)
+          </h2>
+          <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed">
+            Wondering how much it costs to build a website in India (<em>website banwane ka kharcha</em>)? Below is a transparent breakdown of freelance web development charges by website category, technology stack, and deliverables.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {Cost.map((item) => (
+            <div
+              key={item.title}
+              className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between space-y-4"
+            >
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-bold text-lg text-slate-900 dark:text-white">
+                    {item.title}
+                  </h3>
+                  <span className="font-extrabold text-primary text-lg">
+                    ₹{item.Price.toLocaleString("en-IN")}
+                  </span>
+                </div>
+                {item.description && (
+                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {item.description}
+                  </p>
+                )}
+              </div>
+              {item.deliverables && (
+                <p className="text-xs text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800 pt-3">
+                  <strong className="text-slate-700 dark:text-slate-300">Includes:</strong> {item.deliverables}
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
+
+        {/* PRICING FAQ FOR AEO / GEO (CHATGPT, GEMINI, GOOGLE AI OVERVIEWS) */}
+        <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+            Frequently Asked Questions About Website Pricing in India
+          </h2>
+          <div className="divide-y divide-slate-200 dark:divide-slate-800 space-y-4">
+            {websiteCostFaqs.map((faq, idx) => (
+              <div key={idx} className="pt-4 first:pt-0 space-y-1.5">
+                <h3 className="font-semibold text-base text-slate-900 dark:text-white">
+                  {faq.question}
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-4 text-sm font-medium text-primary">
+            <Link href="/service/web-development" className="hover:underline">
+              Explore Web Development Packages →
+            </Link>
+            <Link href="/projects" className="hover:underline">
+              View Live Client Projects →
+            </Link>
+            <Link href="/about" className="hover:underline">
+              About Shivansh Singh →
+            </Link>
+            <Link href="/download" className="hover:underline">
+              Developer Resume (PDF) →
+            </Link>
+            <Link href="/contact" className="hover:underline">
+              Request a Custom Quote →
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

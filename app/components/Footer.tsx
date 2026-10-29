@@ -6,10 +6,10 @@ import {
 } from "react-icons/fa";
 
 const socials = [
-  { href: "https://github.com/ShivanshDeveloper1", Icon: FaGithub, label: "GitHub" },
-  { href: "https://www.instagram.com/shivanshdeveloper", Icon: FaInstagram, label: "Instagram" },
-  { href: "https://www.linkedin.com/in/shivansh-singh-bb1b0b328/", Icon: FaLinkedin, label: "LinkedIn" },
-  { href: "https://www.youtube.com/@Shivanshdevloper", Icon: FaYoutube, label: "YouTube" },
+  { href: "https://github.com/ShivanshDeveloper1", Icon: FaGithub, label: "Shivansh Singh on GitHub" },
+  { href: "https://www.instagram.com/shivanshdeveloper", Icon: FaInstagram, label: "Shivansh Singh on Instagram" },
+  { href: "https://www.linkedin.com/in/shivansh-singh-bb1b0b328/", Icon: FaLinkedin, label: "Shivansh Singh on LinkedIn" },
+  { href: "https://www.youtube.com/@Shivanshdevloper", Icon: FaYoutube, label: "Shivansh Singh on YouTube" },
 ];
 
 export default function Footer() {
@@ -42,14 +42,15 @@ export default function Footer() {
           </p>
         </div>
 
-        {/* Big text */}
-        <h1
+        {/* Big decorative text — changed from h1 to p to prevent duplicate H1 on every page */}
+        <p
+          aria-hidden="true"
           className="select-none whitespace-nowrap bg-gradient-to-r from-orange-600 via-red-600 to-amber-700
           bg-clip-text text-[19vw] font-black uppercase leading-[0.85] tracking-tighter text-transparent
           drop-shadow-sm dark:from-orange-500 dark:via-red-500 dark:to-amber-500 md:text-[21.2vw] pointer-events-none"
         >
           WEBSITE
-        </h1>
+        </p>
       </section>
     </footer>
   );

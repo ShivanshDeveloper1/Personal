@@ -4,10 +4,11 @@ import { motion } from "framer-motion";
 
 const FounderSection = () => {
   return (
-    <main className="min-h-screen flex items-center justify-center relative overflow-hidden px-4 sm:px-6">
+    <section className="min-h-screen flex items-center justify-center relative overflow-hidden px-4 sm:px-6">
       
-      {/* Main Heading */}
-      <motion.h1
+      {/* Main Decorative Heading — uses <p> so /about retains a single H1 */}
+      <motion.p
+        aria-hidden="true"
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
@@ -26,7 +27,7 @@ const FounderSection = () => {
         "
       >
         SOFTWARE ENGINEER
-      </motion.h1>
+      </motion.p>
 
       {/* Image + Glow */}
       <motion.div
@@ -99,11 +100,11 @@ const FounderSection = () => {
             fill
             priority
             className="object-cover object-top rounded-xl shadow-2xl"
-            alt="Founder"
+            alt="Shivansh Singh - Full Stack Web Developer"
           />
         </motion.div>
       </motion.div>
-    </main>
+    </section>
   );
 };
 

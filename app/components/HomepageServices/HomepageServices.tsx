@@ -29,7 +29,7 @@ const HomepageServices = () => {
 
   return (
     /* Updated background to a rich dark theme that matches your premium style */
-    <main className="relative py-16 md:py-24 bg-gradient-to-b overflow-hidden bg-white dark:from-gray-900 dark:to-gray-800">
+    <section className="relative py-16 md:py-24 bg-gradient-to-b overflow-hidden bg-white dark:from-gray-900 dark:to-gray-800">
       {/* Background Big Text - Color updated for better contrast */}
       <div className="relative flex justify-center items-center mb-12 md:mb-20">
         <span className="absolute text-[60px] sm:text-[100px] md:text-[150px] lg:text-[180px] font-extrabold tracking-tighter text-gray-100 dark:text-white/[0.03] select-none pointer-events-none uppercase">
@@ -41,7 +41,7 @@ const HomepageServices = () => {
         </h2>
       </div>
 
-      <motion.section
+      <motion.div
         variants={container}
         initial="hidden"
         whileInView="show"
@@ -60,7 +60,7 @@ const HomepageServices = () => {
               Premium <br /> Digital Solutions
             </p>
             <Link
-              href={"/service"}
+              href={"/service/web-development"}
               className="mt-5 inline-block px-5 py-2.5 bg-blue-600 text-white text-sm font-bold rounded-full hover:bg-blue-500 transition-colors shadow-lg shadow-blue-900/20"
             >
               View All Services
@@ -117,8 +117,8 @@ const HomepageServices = () => {
             </motion.div>
           </motion.div>
         ))}
-      </motion.section>
-    </main>
+      </motion.div>
+    </section>
   );
 };
 

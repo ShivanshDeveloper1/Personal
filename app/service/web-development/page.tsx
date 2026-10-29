@@ -1,45 +1,62 @@
+import type { Metadata } from "next";
 import ServicesUI from "@/app/components/ClientComponent";
+import { SITE_URL, safeJsonLd } from "@/lib/site";
 
-
-// ─── SEO METADATA ─────────────────────────────────────────────────────────────
-export const metadata = {
-  metadataBase: new URL("https://webcontractor.in"), // ← replace with your domain
-  title: "Best Web Developer in Saharanpur | Websites That Rank & Convert",
+// ─── SEO METADATA (NATIONAL INDIA TARGETING) ─────────────────────────────────
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: "Freelance Web Developer in India | Custom Business & E-Commerce Websites",
   description:
-    "Professional website design & local SEO services based in Saharanpur, UP. Serving businesses pan-India. Get a fast, mobile-friendly website in 10 days. Free consultation on WhatsApp.",
-  keywords:
-    "web developer Saharanpur, website design Saharanpur, web designer UP, SEO services Haridwar, website maker Dehradun, local SEO India, e-commerce website India, business website Meerut, affordable web design UP",
+    "Hire Shivansh Singh, a freelance web developer in India building fast, mobile-first business websites, e-commerce stores, and custom Next.js web applications. Free consultation on WhatsApp.",
+  keywords: [
+    "freelance web developer",
+    "freelance web developer in India",
+    "freelance website developer",
+    "website developer for business",
+    "hire a freelance web developer",
+    "website developer for small business",
+    "custom website development India",
+    "ecommerce website developer India",
+    "Next.js developer India",
+    "React developer India",
+    "business website developer",
+  ],
   alternates: {
-    canonical: "https://webcontractor.in",
+    canonical: `${SITE_URL}/service/web-development`,
   },
   openGraph: {
     type: "website",
-    url: "https://webcontractor.in",
-    title: "Best Web Developer in Saharanpur | Websites That Rank & Convert",
+    url: `${SITE_URL}/service/web-development`,
+    title: "Freelance Web Developer in India | Custom Business & E-Commerce Websites",
     description:
-      "Fast, mobile-first websites & local SEO for Indian businesses. 150+ sites delivered. Free WhatsApp consultation.",
-    siteName: "Shivansh Web Services",
+      "Fast, mobile-first business websites, custom e-commerce stores & Next.js web development for Indian businesses. Free WhatsApp consultation.",
+    siteName: "WebContractor — Shivansh Singh",
     locale: "en_IN",
     images: [
       {
-        url: "/og-image.jpg", // ← add a 1200×630 screenshot of your site
+        url: `${SITE_URL}/og-image.jpg`,
         width: 1200,
         height: 630,
-        alt: "Best Web Developer in Saharanpur",
+        alt: "Freelance Web Developer in India - Shivansh Singh",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Best Web Developer in Saharanpur | Websites That Rank & Convert",
+    title: "Freelance Web Developer in India | Custom Business & E-Commerce Websites",
     description:
-      "Fast, mobile-first websites & local SEO for Indian businesses. 150+ sites delivered.",
-    images: ["/og-image.jpg"],
+      "Fast, mobile-first business websites, e-commerce stores & Next.js web development for Indian businesses.",
+    images: [`${SITE_URL}/og-image.jpg`],
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true },
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
@@ -48,93 +65,98 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "LocalBusiness",
-      "@id": "https://webcontractor.in/#business",
-      name: "Shivansh Web Services",
+      "@type": "Service",
+      "@id": `${SITE_URL}/service/web-development/#service`,
+      name: "Freelance Web Development Services in India",
+      serviceType: [
+        "Custom Business Website Development",
+        "E-Commerce Website Development",
+        "Next.js & React Web Application Development",
+        "Technical & Local SEO Optimization",
+      ],
       description:
-        "Professional website design, e-commerce development, and local SEO services for Indian businesses.",
-      url: "https://webcontractor.in",
-      telephone: "+917618550475",
-      priceRange: "₹₹",
-   images: [
-  {
-    url: "https://webcontractor.in/og-image.jpg",
-    width: 1200,
-    height: 630,
-    alt: "Best Web Developer in Saharanpur",
-  },
-],
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Saharanpur",
-        addressRegion: "Uttar Pradesh",
-        postalCode: "247001",
-        addressCountry: "IN",
-      },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: 29.9641,
-        longitude: 77.5461,
+        "Freelance website development, e-commerce stores, and custom Next.js & MERN stack web applications built for businesses across India.",
+      url: `${SITE_URL}/service/web-development`,
+      provider: {
+        "@type": "ProfessionalService",
+        "@id": `${SITE_URL}/#service`,
+        name: "Shivansh Singh - Freelance Web Developer",
+        url: SITE_URL,
+        telephone: "+91-7618550475",
+        priceRange: "₹₹",
+        image: `${SITE_URL}/og-image.jpg`,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Saharanpur",
+          addressRegion: "Uttar Pradesh",
+          postalCode: "247001",
+          addressCountry: "IN",
+        },
+        sameAs: [
+          "https://github.com/ShivanshDeveloper1",
+          "https://www.linkedin.com/in/shivansh-singh-bb1b0b328/",
+          "https://www.instagram.com/shivanshdeveloper",
+          "https://www.youtube.com/@Shivanshdevloper",
+        ],
       },
       areaServed: {
         "@type": "Country",
         name: "India",
       },
-      sameAs: [
-        "https://wa.me/917618550475",
-        // add your social links here
-      ],
-      openingHoursSpecification: {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        opens: "09:00",
-        closes: "21:00",
-      },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Web Design & SEO Services",
+        name: "Website Development Packages",
         itemListElement: [
           {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "Business Website",
-              description: "Mobile-first business website with SEO, delivered in 10 days.",
+              name: "Standard Plan — Business Website",
+              description:
+                "5-page responsive dynamic business website with domain, cloud hosting, SSL, admin access, and SEO-friendly setup.",
             },
-            price: "11999",
+            price: "7999",
             priceCurrency: "INR",
           },
           {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "E-Commerce Store",
-              description: "Full e-commerce store with payment gateway and admin dashboard.",
+              name: "Premium Design E-Commerce Plan",
+              description:
+                "Full e-commerce website with product listings, payment gateway integration, admin dashboard, and Google Search Console setup.",
             },
-            price: "24999",
+            price: "21999",
             priceCurrency: "INR",
           },
           {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "Local SEO Package",
-              description: "Monthly local SEO to rank your business in your city.",
+              name: "Custom Plan — Tailored Web Application",
+              description:
+                "Custom full-stack web application and bespoke website architecture tailored to specific business requirements.",
             },
-            price: "5999",
-            priceCurrency: "INR",
           },
         ],
       },
-  
     },
     {
-      "@type": "WebSite",
-      "@id": "https://webcontractor.in/#website",
-      url: "https://webcontractor.in",
-      name: "Shivansh Web Services",
-      inLanguage: "en-IN",
-      publisher: { "@id": "https://webcontractor.in/#business" },
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: SITE_URL,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Web Development Services",
+          item: `${SITE_URL}/service/web-development`,
+        },
+      ],
     },
   ],
 };
@@ -143,15 +165,11 @@ const jsonLd = {
 export default function ServicesPage() {
   return (
     <>
-      {/* JSON-LD — tells Google EXACTLY what your business is */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
-      <main>
-        <ServicesUI />
-      
-      </main>
+      <ServicesUI />
     </>
   );
 }

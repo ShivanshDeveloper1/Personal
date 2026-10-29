@@ -1,149 +1,181 @@
 import type { Metadata } from "next";
 import AboutClient from "@/app/components/(about)/AboutClient";
-import Script from "next/script";
+import { SITE_URL, safeJsonLd } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About Shivansh Singh | Best Web Developer in Saharanpur & Haridwar",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    absolute:
+      "Shivansh Singh | Freelance Full-Stack, Next.js & MERN Stack Web Developer in India",
+  },
   description:
-    "Shivansh Singh is a Full Stack Web Developer from Saharanpur specializing in Next.js, React, MERN Stack, SEO, ecommerce websites, coaching institute portals, and custom business websites across Saharanpur, Haridwar, and Dehradun.",
+    "Meet Shivansh Singh, an experienced freelance Full-Stack Web Developer in India specializing in Next.js, React, MERN Stack, custom e-commerce stores, SaaS portals, and technical SEO. Explore 80+ delivered projects, skills, and developer portfolio.",
   keywords: [
-    "Web Developer in Saharanpur",
-    "Website Developer in Saharanpur",
-    "Top Website Developer in India",
-    "website Development agency",
-    "Best Web Developer in Saharanpur",
-    "Full Stack Developer in Saharanpur",
-    "Freelance Web Developer in Saharanpur",
-    "Next.js Developer Saharanpur",
-    "React Developer Uttarakhand",
-    "MERN Stack Developer Haridwar",
-    "Ecommerce Website Developer Saharanpur",
-    "SEO Expert in Saharanpur",
-    "Website Designer in Saharanpur",
+    "Shivansh Singh",
+    "Shivansh Singh Web Developer",
+    "shivanshdeveloper",
+    "Freelance Web Developer",
+    "Freelance Web Developer in India",
+    "Freelance Full Stack Developer India",
+    "Next.js Developer India",
+    "MERN Stack Developer India",
+    "React Developer Portfolio India",
+    "Experienced Web Developer Portfolio",
+    "Hire Next.js Developer India",
+    "Hire MERN Stack Developer",
+    "Custom E-commerce Website Developer",
     "Coaching Institute Website Developer",
-    "Web Developer in Haridwar",
-    "Website Developer in Haridwar",
-    "Freelance Web Developer in Haridwar",
+    "Web Developer in Saharanpur",
     "Web Developer in Dehradun",
-    "Website Developer in Dehradun",
-    "Freelance Web Developer in Dehradun",
-    "Business Website Development India",
-    "Custom Website Development",
+    "Web Developer in Haridwar",
   ],
   alternates: {
-    canonical: "https://webcontractor.in/about",
+    canonical: `${SITE_URL}/about`,
   },
   openGraph: {
     title:
-      "About Shivansh Singh | Full Stack Web Developer in Saharanpur & Haridwar",
+      "Shivansh Singh | Freelance Next.js & MERN Stack Web Developer Portfolio",
     description:
-      "Engineering blazing-fast, SEO-optimized digital infrastructure for startups, businesses, and coaching institutes across UP & Uttarakhand.",
-         images: ["/og-image.jpg"],
-    url: "https://webcontractor.in/about",
-    siteName: "WebContractor",
+      "Experienced freelance Full-Stack Web Developer building fast Next.js websites, MERN stack applications, e-commerce stores, and SEO-driven platforms across India.",
+    images: [
+      {
+        url: `${SITE_URL}/Personal_Image.jpeg`,
+        width: 1200,
+        height: 630,
+        alt: "Shivansh Singh - Freelance Next.js & MERN Stack Web Developer",
+      },
+    ],
+    url: `${SITE_URL}/about`,
+    siteName: "WebContractor — Shivansh Singh",
+    locale: "en_IN",
     type: "profile",
   },
   twitter: {
     card: "summary_large_image",
-  
-    title: "About Shivansh Singh | Web Developer",
+    title: "Shivansh Singh | Freelance Next.js & MERN Stack Developer",
     description:
-      "Custom Next.js & MERN Stack applications engineered for local business growth in Saharanpur, Haridwar, and Dehradun.",
-         images: ["/og-image.jpg"],
+      "Full-Stack Web Developer specializing in Next.js, React, Node.js, MongoDB, and custom business websites across India.",
+    images: [`${SITE_URL}/Personal_Image.jpeg`],
   },
 };
 
-const personSchema = {
+const aboutSchema = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Shivansh Singh",
-  jobTitle: "Full Stack Web Developer & SEO Consultant",
-  url: "https://webcontractor.in",
-  sameAs: ["https://www.instagram.com/shivanshdeveloper"],
-  knowsAbout: [
-    "Web Development",
-    "Next.js",
-    "Search Engine Optimization",
-    "E-commerce Development",
-    "MERN Stack",
-  ],
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Saharanpur",
-    addressRegion: "Uttar Pradesh",
-    addressCountry: "India",
-  },
-};
-
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
+  "@graph": [
     {
-      "@type": "Question",
-      name: "Who is the best web developer in Saharanpur?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Shivansh Singh is a Full Stack Web Developer specializing in Next.js, SEO, ecommerce and custom web applications.",
+      "@type": "ProfilePage",
+      "@id": `${SITE_URL}/about/#profilepage`,
+      url: `${SITE_URL}/about`,
+      name: "Shivansh Singh — Freelance Full-Stack, Next.js & MERN Stack Developer Portfolio",
+      description:
+        "Official developer profile and portfolio of Shivansh Singh, a freelance Full-Stack Web Developer in India specializing in Next.js, React, Node.js, MongoDB, and SEO.",
+      mainEntity: {
+        "@type": "Person",
+        "@id": `${SITE_URL}/#person`,
+        name: "Shivansh Singh",
+        alternateName: ["shivanshdeveloper", "WebContractor"],
+        jobTitle: "Freelance Full-Stack Web Developer (Next.js & MERN Stack)",
+        description:
+          "Experienced freelance Full-Stack Web Developer building Next.js websites, MERN stack web applications, e-commerce stores, coaching institute portals, and SEO solutions for businesses in India and worldwide.",
+        url: SITE_URL,
+        image: `${SITE_URL}/Personal_Image.jpeg`,
+        telephone: "+91-7618550475",
+        email: "shivanshsingh4539@gmail.com",
+        alumniOf: {
+          "@type": "CollegeOrUniversity",
+          name: "J.V. Jain College, Saharanpur",
+        },
+        sameAs: [
+          "https://www.instagram.com/shivanshdeveloper",
+          "https://github.com/ShivanshDeveloper1",
+          "https://www.linkedin.com/in/shivansh-singh-bb1b0b328/",
+          "https://www.youtube.com/@Shivanshdevloper",
+          "https://x.com/Adarshs97102593",
+        ],
+        knowsAbout: [
+          "Next.js Development",
+          "React.js",
+          "MERN Stack (MongoDB, Express.js, React, Node.js)",
+          "Full-Stack Web Development",
+          "TypeScript",
+          "Tailwind CSS",
+          "Custom E-Commerce Website Development",
+          "Razorpay & Stripe Payment Integration",
+          "Technical SEO & Local SEO",
+          "Web Scraping & Browser Automation (Puppeteer & Playwright)",
+        ],
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Saharanpur",
+          addressRegion: "Uttar Pradesh",
+          addressCountry: "IN",
+        },
+        worksFor: {
+          "@type": "ProfessionalService",
+          "@id": `${SITE_URL}/#service`,
+          name: "WebContractor — Shivansh Singh",
+          url: SITE_URL,
+        },
       },
     },
     {
-      "@type": "Question",
-      name: "Do you build ecommerce websites?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes, I develop ecommerce websites using Next.js, React, Node.js and MongoDB.",
-      },
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/about/#faq`,
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "Who is Shivansh Singh (@shivanshdeveloper)?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Shivansh Singh is an experienced freelance Full-Stack Web Developer and Next.js & MERN stack specialist based in Saharanpur, India. Through WebContractor (webcontractor.in) and @shivanshdeveloper on Instagram, he builds custom business websites, e-commerce stores, coaching institute ERP portals, and SEO-optimized web applications for clients across India and internationally.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What technologies does Shivansh Singh specialize in?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Shivansh Singh specializes in Next.js (App Router, SSR/SSG), React, TypeScript, Tailwind CSS, Node.js, Express.js, MongoDB (MERN Stack), PostgreSQL, Socket.io real-time systems, Razorpay/Stripe payment gateways, and technical SEO.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How can I hire Shivansh Singh for a web development project?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "You can explore live projects at webcontractor.in/projects, estimate costs on webcontractor.in/pricing, download his CV at webcontractor.in/download, or contact him directly via webcontractor.in/contact, WhatsApp (+91 7618550475), or Instagram (@shivanshdeveloper).",
+          },
+        },
+      ],
     },
-  ],
-};
-
-const professionalServiceSchema = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-    "name": "Shivansh - Web Developer",
-  url: "https://webcontractor.in",
-  founder: "Shivansh Singh",
-  areaServed: [
-    "Saharanpur",
-    "Haridwar",
-    "Dehradun",
-    "Roorkee",
-    "Yamunanagar",
-  ],
-  serviceType: [
-    "Website Development",
-    "SEO Services",
-    "Ecommerce Development",
-    "Next.js Development",
-    "MERN Stack Development",
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: SITE_URL,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "About Shivansh Singh",
+          item: `${SITE_URL}/about`,
+        },
+      ],
+    },
   ],
 };
 
 export default function AboutPage() {
   return (
     <>
-      <Script
-        id="person-schema"
+      <script
+        id="about-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(personSchema),
-        }}
-      />
-
-      <Script
-        id="faq-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqSchema),
-        }}
-      />
-
-      <Script
-        id="professional-service-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(professionalServiceSchema),
+          __html: safeJsonLd(aboutSchema),
         }}
       />
 

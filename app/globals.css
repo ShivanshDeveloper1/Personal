@@ -9,7 +9,7 @@
   --color-bg: #ffffff;
 
   --font-sans: "Inter", sans-serif;
-  --font-archivo: var(--font-archivo-custom);
+  --font-archivo: var(--font-archivo-black-font);
 
   --font-jakarta: var(--font-plus-jakarta);
   --font-inter : var(--font-plus-inter);  

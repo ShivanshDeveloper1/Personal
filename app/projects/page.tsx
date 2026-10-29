@@ -1,45 +1,48 @@
 import type { Metadata } from "next";
 import ProjectsClient from "@/app/components/(project)/ProjectsClient";
 import { projects } from "@/contents/projects";
+import { SITE_URL, safeJsonLd } from "@/lib/site";
 
-// Hard-Hitting Local SEO Meta Injection
 export const metadata: Metadata = {
-  metadataBase: new URL("https://webcontractor.in"),
-  title: "Full Stack Web Development Projects  | Web Development Awesome Projects",
-  description: "Explore verified client projects, production e-commerce platforms, AI-integrated software, and custom educational systems built for businesses across Saharanpur, Dehradun, and Haridwar by Shivansh Singh.",
+  metadataBase: new URL(SITE_URL),
+  title: "Web Development Projects & Client Portfolio",
+  description:
+    "Explore live website development projects by freelance web developer Shivansh Singh, including e-commerce stores, coaching institute management systems, real estate platforms, and Next.js web applications.",
   keywords: [
-    "Web Developer Portfolio Saharanpur",
-    "Next.js Projects Portfolio",
-    "React Developer Case Studies",
-    "MERN Stack Applications India",
-    "2026 indias Projects",
-    "E-commerce Web Developer Portfolio",
-    "AI Application Developer Dehradun",
-    "Custom Software Portfolio Haridwar",
+    "freelance web developer portfolio",
+    "website development projects India",
+    "Next.js projects portfolio",
+    "React developer case studies",
+    "MERN stack web applications India",
+    "ecommerce website developer portfolio",
+    "business website examples India",
+    "coaching institute website developer",
   ],
   alternates: {
-    canonical: "https://webcontractor.in/projects",
+    canonical: `${SITE_URL}/projects`,
   },
   openGraph: {
-    title: "Full Stack Web Developer Portfolio | Shivansh Singh",
-    description: "Browse high-performance case studies spanning AI chat systems, real estate price tools, and operational dashboards.",
-    url: "https://webcontractor.in/projects",
-    siteName: "WebContractor",
+    title: "Web Development Projects & Client Portfolio | Shivansh Singh",
+    description:
+      "Browse live website case studies spanning e-commerce stores, coaching institute management portals, real estate price tools, and custom Next.js applications.",
+    url: `${SITE_URL}/projects`,
+    siteName: "WebContractor — Shivansh Singh",
     type: "website",
     images: [
       {
-        url: "/projects/main.png",
+        url: `${SITE_URL}/projects/main.png`,
         width: 1200,
         height: 630,
-        alt: "Shivansh Singh Project Portfolio Overview",
+        alt: "Shivansh Singh Web Development Project Portfolio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shivansh Singh | Full Stack Production Portfolio",
-    description: "Review live interactive case studies built with React, Next.js, and Node.js.",
-    images: ["/projects/main.png"],
+    title: "Web Development Projects & Portfolio | Shivansh Singh",
+    description:
+      "Review live client websites and full-stack case studies built with Next.js, React, and Node.js.",
+    images: [`${SITE_URL}/projects/main.png`],
   },
   robots: {
     index: true,
@@ -48,26 +51,55 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
-  // Dynamically compile an ItemList schema so bots map your projects array explicitly
-  const itemListSchema = {
+  const portfolioSchema = {
     "@context": "https://schema.org",
-    "@type": "ItemList",
-    "name": "Shivansh Singh - Development Project Portfolio",
-    "description": "Production-grade custom web applications built for business clients.",
-    "url": "https://webcontractor.in/projects",
-    "numberOfItems": projects.length,
-    "itemListElement": projects.map((project, index) => ({
-      "@type": "ListItem",
-      "position": index + 1,
-      "item": {
-        "@type": "CreativeWork",
-        "name": project.title,
-        "description": project.description,
-        "programmingLanguage": project.technologies,
-        "codeRepository": project.githubLink || undefined,
-        "url": project.demoLink
-      }
-    }))
+    "@graph": [
+      {
+        "@type": "ItemList",
+        name: "Shivansh Singh — Web Development Project Portfolio",
+        description:
+          "Live client websites, e-commerce platforms, and custom full-stack web applications built by Shivansh Singh.",
+        url: `${SITE_URL}/projects`,
+        numberOfItems: projects.length,
+        itemListElement: projects.map((project, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          url: `${SITE_URL}/projects/${project.slug}`,
+          item: {
+            "@type": "CreativeWork",
+            name: project.title,
+            description: project.description,
+            url: `${SITE_URL}/projects/${project.slug}`,
+            image: project.image.startsWith("http")
+              ? project.image
+              : `${SITE_URL}${project.image}`,
+            author: {
+              "@type": "Person",
+              name: "Shivansh Singh",
+              url: SITE_URL,
+            },
+            ...(project.demoLink ? { sameAs: project.demoLink } : {}),
+          },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Projects",
+            item: `${SITE_URL}/projects`,
+          },
+        ],
+      },
+    ],
   };
 
   return (
@@ -75,7 +107,7 @@ export default function ProjectsPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(itemListSchema),
+          __html: safeJsonLd(portfolioSchema),
         }}
       />
       <ProjectsClient />

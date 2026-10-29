@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   typescript: {
-    ignoreBuildErrors: true, 
+    ignoreBuildErrors: true,
   },
   images: {
     remotePatterns: [
@@ -12,11 +12,11 @@ const nextConfig: NextConfig = {
         port: "",
         pathname: "/**",
       },
-     {
-         protocol: "https",
+      {
+        protocol: "https",
         hostname: "res.cloudinary.com",
       },
-       {
+      {
         protocol: "https",
         hostname: "plus.unsplash.com",
         port: "",
@@ -24,14 +24,22 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  // This is where headers belong—outside of images
+  async redirects() {
+    return [
+      {
+        source: "/resume",
+        destination: "/download",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
-        source: '/',
+        source: "/",
         headers: [
           {
-            key: 'Link',
+            key: "Link",
             value: '<https://webcontractor.in/llms.txt>; rel="llms-txt"',
           },
         ],

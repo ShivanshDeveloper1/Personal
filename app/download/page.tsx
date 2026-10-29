@@ -1,42 +1,55 @@
 import type { Metadata } from "next";
 import DownloadClient from "@/app/components/(download)/DownloadClient";
+import { SITE_URL, safeJsonLd } from "@/lib/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://webcontractor.in"),
-  title: "Shivansh Singh Resume | Full Stack Next.js & React Developer",
-  description: "Download the official resume of Shivansh Singh, a freelance Full Stack Web Developer and SEO expert serving Saharanpur, Haridwar, and Dehradun. Specializing in React, Next.js, and MERN stack applications.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    absolute:
+      "Freelance Web Developer Resume & CV | Shivansh Singh — Full-Stack Next.js & MERN Developer",
+  },
+  description:
+    "View and download the official Full-Stack Web Developer resume (PDF) of Shivansh Singh. Experienced freelance Next.js, React, Node.js & MERN stack developer in India with 80+ delivered projects.",
   keywords: [
-    "Shivansh Singh Resume",
-    "Web Developer Resume India",
-    "Next.js Developer CV",
-    "React Developer Saharanpur",
-    "Freelance Web Developer Haridwar",
-    "MERN Stack Developer Dehradun",
-    "Hire Full Stack Developer",
+    "freelance web developer resume",
+    "full stack web developer resume",
+    "Next.js developer resume",
+    "React developer resume India",
+    "MERN stack developer resume PDF",
+    "web developer resume India",
+    "freelance website developer CV",
+    "best web developer resume portfolio",
+    "Shivansh Singh resume",
+    "hire full stack developer India",
+    "experienced web developer resume",
   ],
   alternates: {
-    canonical: "https://webcontractor.in/resume",
+    canonical: `${SITE_URL}/download`,
   },
   openGraph: {
-    title: "Shivansh Singh - Professional Web Developer Resume",
-    description: "View and download my professional CV detailing expertise in Next.js, custom e-commerce architecture, and localized search engine optimization.",
-    url: "https://webcontractor.in/resume",
-    siteName: "WebContractor",
+    title:
+      "Freelance Web Developer Resume | Shivansh Singh — Next.js & MERN Stack CV",
+    description:
+      "Download the official PDF resume of Shivansh Singh, freelance Full-Stack Web Developer specializing in Next.js, React, Node.js, MongoDB, e-commerce, and technical SEO.",
+    url: `${SITE_URL}/download`,
+    siteName: "WebContractor — Shivansh Singh",
+    locale: "en_IN",
     type: "profile",
     images: [
       {
-        url: "/og-image.jpg", // Replace with your actual OG image path
+        url: `${SITE_URL}/og-image.jpg`,
         width: 1200,
         height: 630,
-        alt: "Shivansh Singh Resume",
+        alt: "Shivansh Singh - Freelance Full-Stack Web Developer Resume",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shivansh Singh | Web Developer Resume",
-    description: "Download my professional CV for custom website development and SEO services.",
-    images: ["/og-image.jpg"],
+    title: "Freelance Web Developer Resume | Shivansh Singh (Next.js & MERN)",
+    description:
+      "View and download the official Full-Stack Web Developer CV of Shivansh Singh (Next.js, React, Node.js, MongoDB & SEO).",
+    images: [`${SITE_URL}/og-image.jpg`],
   },
   robots: {
     index: true,
@@ -44,26 +57,61 @@ export const metadata: Metadata = {
   },
 };
 
-// JSON-LD Schema to help engines understand this is an official professional document
 const resumeSchema = {
   "@context": "https://schema.org",
-  "@type": "DigitalDocument",
-  "name": "Shivansh Singh Resume",
-  "description": "Professional CV of Shivansh Singh, Full Stack Web Developer specializing in Next.js, React, and SEO engineering.",
-  "url": "https://webcontractor.in/resume",
-  "fileFormat": "application/pdf",
-  "author": {
-    "@type": "Person",
-    "name": "Shivansh Singh",
-    "jobTitle": "Full Stack Web Developer",
-    "telephone": "+917618550475",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Saharanpur",
-      "addressRegion": "Uttar Pradesh",
-      "addressCountry": "India"
-    }
-  }
+  "@graph": [
+    {
+      "@type": "DigitalDocument",
+      "@id": `${SITE_URL}/download/#resume`,
+      name: "Shivansh Singh — Freelance Full-Stack Web Developer Resume (Next.js & MERN Stack)",
+      description:
+        "Official professional resume and curriculum vitae (PDF) of Shivansh Singh, a freelance Full-Stack Web Developer in India specializing in Next.js, React, Node.js, MongoDB, e-commerce platforms, and technical SEO.",
+      url: `${SITE_URL}/download`,
+      contentUrl: `${SITE_URL}/resume.pdf`,
+      fileFormat: "application/pdf",
+      inLanguage: "en-IN",
+      keywords:
+        "Freelance Web Developer Resume, Full-Stack Developer CV, Next.js Developer Resume, MERN Stack Developer Resume, React Developer India",
+      author: {
+        "@type": "Person",
+        "@id": `${SITE_URL}/#person`,
+        name: "Shivansh Singh",
+        jobTitle: "Freelance Full-Stack Web Developer (Next.js & MERN Stack)",
+        url: SITE_URL,
+        telephone: "+91-7618550475",
+        email: "shivanshsingh4539@gmail.com",
+        sameAs: [
+          "https://github.com/ShivanshDeveloper1",
+          "https://www.linkedin.com/in/shivansh-singh-bb1b0b328/",
+          "https://www.instagram.com/shivanshdeveloper",
+          "https://www.youtube.com/@Shivanshdevloper",
+        ],
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Saharanpur",
+          addressRegion: "Uttar Pradesh",
+          addressCountry: "IN",
+        },
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: SITE_URL,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Developer Resume & CV",
+          item: `${SITE_URL}/download`,
+        },
+      ],
+    },
+  ],
 };
 
 export default function ResumePage() {
@@ -72,7 +120,7 @@ export default function ResumePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(resumeSchema),
+          __html: safeJsonLd(resumeSchema),
         }}
       />
       <DownloadClient />

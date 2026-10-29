@@ -1,4 +1,4 @@
-import dns from "node:dns";
+import dns from "node:dns/promises";     //We add the nodejs DNS module
 import mongoose from "mongoose";
 
 const MONGODB_URI = process.env.MONGODB_URI;
@@ -16,7 +16,8 @@ declare global {
   var mongoose: MongooseCache | undefined;
 }
 
-dns.setServers(["8.8.8.8", "1.1.1.1"]);
+dns.setServers(["1.1.1.1", "8.8.8.8"]);     //Then we are saying to nodejs use the google and cloudfare public dns okay
+// We did thise because nodejs is failling through its default DNS configuration
 
 const cached =
   global.mongoose ??

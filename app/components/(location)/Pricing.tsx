@@ -1,4 +1,5 @@
 import React from 'react'
+import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
 const Pricing = () => {
@@ -21,13 +22,10 @@ const Pricing = () => {
         '100% Responsive Website',
         'Live Chat Integration',
         'Payment Gateway Integration',
-   
       ],
       cta: 'Call Now',
       highlight: false,
     },
-
- 
     {
       tag: 'E-Commerce',
       title: 'Premium Design E-commerce Plan',
@@ -54,7 +52,7 @@ const Pricing = () => {
       cta: 'Call Now',
       highlight: true,
     },
-       {
+    {
       tag: 'Tailored',
       title: 'Custom Plan',
       price: 'Custom',
@@ -70,7 +68,7 @@ const Pricing = () => {
         'SEO Friendly & 100% Responsive Website',
         'Live Chat & Payment Gateway Integration',
         'Social Media, Call & WhatsApp Buttons',
-        'Inquiry Form & WooCommerce Features',
+        'Inquiry Form & Custom E-Commerce Features',
         '1 Year Free Technical Support',
         'Annual Renewal For Hosting ₹4,500',
       ],
@@ -82,13 +80,13 @@ const Pricing = () => {
   return (
     <section className="transition-colors py-16">
       <div className="max-w-7xl mx-auto px-4 md:px-12">
-        <div className='py-4 mb-9 '>
+        <div className="py-4 mb-9 ">
+          <h2 className="text-center py-4 font-bold text-2xl">Plans & Pricing</h2>
 
- 
-        <p className='text-center py-4 font-bold text-2xl'>Plans & Pricing</p>
-
-        <p className='text-center py-3'>We are among India’s best web solution companies committed to offering full ROI-driven customized web services at affordable prices. Due to its excellent e-commerce website and graphics designs, Flown Developer is one of the top web development companies in India.</p>
-               </div>
+          <p className="text-center py-3">
+            Transparent website development packages built for Indian businesses, startups, and growing brands. From fast business websites to full-featured e-commerce stores and custom Next.js web applications, every plan is engineered for mobile performance, security, and search visibility.
+          </p>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
           {services.map((serv, index) => (
             <div
@@ -138,7 +136,8 @@ const Pricing = () => {
               </ul>
 
               {/* CTA */}
-              <button
+              <Link
+                href="/contact"
                 className={`w-full flex items-center justify-between rounded-full px-5 py-3 text-sm font-medium transition-colors font-inter ${
                   serv.highlight
                     ? 'bg-white text-black hover:bg-slate-100'
@@ -147,14 +146,10 @@ const Pricing = () => {
               >
                 {serv.cta}
                 <ArrowRight size={16} />
-              </button>
+              </Link>
             </div>
           ))}
         </div>
-
-
-
-       
       </div>
     </section>
   )

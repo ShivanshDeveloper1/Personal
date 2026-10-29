@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   FaCode,
   FaLaptopCode,
@@ -23,7 +24,6 @@ import {
   HoverCardSmall,
   RotateIconDiv,
 } from "@/app/components/(about)/AboutAnimations";
-import SecHomepage from "./SecondHomepage";
 import { useScroll, useTransform, motion } from "framer-motion";
 import { useRef } from "react";
 import FounderSection from "./SecondHomepage";
@@ -39,7 +39,7 @@ function AboutSection() {
 
   const railHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
-  const text = `I’m a passionate Web Developer who loves turning ideas into modern, responsive, and user-friendly digital experiences. I enjoy solving problems through code, learning new technologies, and building websites that are both visually appealing and technically powerful.`;
+  const text = `I’m a passionate Freelance Full-Stack Web Developer specializing in Next.js, React, and the MERN stack—turning business ideas into modern, ultra-fast, and search-optimized web applications that generate real leads and sales.`;
 
   const words = text.trim().split(/\s+/);
 
@@ -55,7 +55,7 @@ function AboutSection() {
 
       <h2 className="text-sm font-bold uppercase tracking-widest text-green-500 mb-6 md:pl-8 flex items-center gap-2">
         <span className="w-2 h-2 bg-green-500 rounded-full md:hidden"></span>
-        About Me
+        About Me — Next.js &amp; MERN Stack Specialist
       </h2>
 
       {/* Changed to flex-wrap for perfect spacing, adjusted line-height (leading-[1.2]) */}
@@ -91,16 +91,16 @@ function Word({ word, progress, index, total }) {
 export default function AboutClient() {
   return (
     <>
-      < FounderSection />
+      <FounderSection />
 
       <div className="container max-w-7xl mx-auto py-12 px-4 overflow-hidden">
         {/* 1. HERO SECTION */}
         <HeroDiv className="text-center pt-10">
           <h1 className="text-4xl md:text-6xl font-extrabold mb-6 bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent leading-tight">
-            Shivansh Singh | Full Stack Web Developer
+            Shivansh Singh | Freelance Full-Stack, Next.js &amp; MERN Developer
           </h1>
           <p className="text-xl text-gray-500 font-medium max-w-3xl mx-auto">
-            Engineering High-Performance Digital Solutions and Advanced Local SEO Strategies for Businesses in Saharanpur, Haridwar, & Dehradun.
+            Experienced Freelance Web Developer in India building high-performance Next.js websites, custom MERN stack applications, e-commerce stores, and technical SEO architectures for growing brands across India, Saharanpur, Haridwar &amp; Dehradun.
           </p>
 
           {/* INSTAGRAM BUTTON */}
@@ -109,7 +109,7 @@ export default function AboutClient() {
             className="mt-8 inline-flex items-center gap-3 px-6 py-3 md:px-8 md:py-3.5 bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] text-white text-sm md:text-base font-bold rounded-full shadow-lg shadow-pink-500/30 hover:shadow-pink-500/50 transition-all duration-300"
           >
             <FaInstagram className="text-2xl md:text-3xl" />
-            <span>Follow My Development Journey</span>
+            <span>Follow @shivanshdeveloper on Instagram</span>
           </InstaButton>
         </HeroDiv>
 
@@ -122,8 +122,8 @@ export default function AboutClient() {
         <StaggerGrid className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-4xl mx-auto mb-24">
           <StaggerCard className="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-2xl text-center border border-blue-100 dark:border-blue-800">
             <FaBriefcase className="text-3xl text-blue-600 mx-auto mb-2" />
-            <h3 className="text-3xl font-bold text-gray-900 dark:text-white">2+ Years</h3>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Industry Experience</p>
+            <h3 className="text-3xl font-bold text-gray-900 dark:text-white">3+ Years</h3>
+            <p className="text-sm text-gray-600 dark:text-gray-400">Full-Stack Experience</p>
           </StaggerCard>
 
           <StaggerCard className="bg-purple-50 dark:bg-purple-900/20 p-6 rounded-2xl text-center border border-purple-100 dark:border-purple-800">
@@ -144,42 +144,59 @@ export default function AboutClient() {
           <div className="bg-white dark:bg-gray-800/50 backdrop-blur-sm p-8 md:p-12 rounded-3xl shadow-xl border border-gray-100 dark:border-gray-700 max-w-5xl mx-auto text-center relative overflow-hidden">
             <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-500 to-purple-500"></div>
             <p className="text-lg md:text-xl text-gray-700 dark:text-gray-200 leading-relaxed font-light">
-              I build responsive, high-converting web applications engineered specifically to{" "}
+              I engineer responsive, high-converting{" "}
+              <Link href="/service/web-development" className="font-bold text-blue-600 hover:underline">
+                Next.js and MERN stack web applications
+              </Link>{" "}
+              built specifically to{" "}
               <strong className="font-bold text-blue-600">generate organic leads, </strong> elevate digital storefronts, and achieve{" "}
-              <strong className="font-bold text-green-600">measurable business expansion.</strong>
+              <strong className="font-bold text-green-600">measurable business growth.</strong>
               <br />
               <br />
-              From designing advanced online admission tracking portals for premier coaching centers like Saharanpur&apos;s trusted{" "}
+              From architecting full-stack student management portals for premier coaching institutes like{" "}
               <strong className="text-gray-900 dark:text-white font-bold bg-yellow-100 dark:bg-yellow-900/30 px-2 rounded-md mx-1">
-                ABC Institute & Rapti Institute
+                ABC Institute &amp; Rapti Institute
               </strong>
-              , to implementing local SEO structures for businesses across Haridwar and Dehradun, I prioritize ultra-fast page speeds, enterprise security, and intuitive designs.
+              , to building Razorpay-powered e-commerce stores and real estate platforms in my{" "}
+              <Link href="/projects" className="font-bold text-purple-600 dark:text-purple-400 hover:underline">
+                production project portfolio
+              </Link>
+              , I focus on sub-second page speeds, clean code, and search visibility. You can also explore my{" "}
+              <Link href="/pricing" className="font-bold text-blue-600 hover:underline">
+                website development cost calculator
+              </Link>
+              , view my{" "}
+              <Link href="/download" className="font-bold text-blue-600 hover:underline">
+                developer resume
+              </Link>
+              , or{" "}
+              <Link href="/contact" className="font-bold text-green-600 hover:underline">
+                contact me directly
+              </Link>{" "}
+              to discuss your project.
             </p>
           </div>
         </SectionFadeInUp>
 
-        {/* ... Rest of your sections (Expertise, Experience, Education) remain unchanged ... */}
-        
         {/* 5. EXPERTISE CARDS */}
         <SectionFadeIn className="mb-24" delay={0.2}>
           <HeadingFadeInUp className="text-3xl font-bold text-center mb-10">
-            Full Stack Web Solutions & Technical Expertise
+            Full-Stack Web Development &amp; Technical Expertise
           </HeadingFadeInUp>
 
           <StaggerGrid className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-             {/* ... Your Expertise Cards ... */}
-             <HoverCard className="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg border-t-4 border-blue-500">
+            <HoverCard className="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg border-t-4 border-blue-500">
               <div className="bg-blue-100 dark:bg-blue-900/30 w-14 h-14 rounded-full flex items-center justify-center mb-6">
                 <FaCode className="h-7 w-7 text-blue-600" />
               </div>
-              <h3 className="text-2xl font-bold mb-3">Frontend Architecture</h3>
+              <h3 className="text-2xl font-bold mb-3">Next.js &amp; Frontend Architecture</h3>
               <p className="text-gray-500 dark:text-gray-400 mb-4 text-sm">
-                Creating lightweight UI/UX layouts utilizing semantic patterns to guarantee accessibility, cross-browser compatibility, and seamless mobile indexing.
+                Building server-rendered (SSR/SSG) React and Next.js interfaces with semantic HTML, Core Web Vitals optimization, and mobile-first responsive layouts.
               </p>
               <ul className="text-gray-700 dark:text-gray-300 space-y-2 font-medium text-sm">
-                <li className="flex items-center gap-2"><span className="w-2 h-2 bg-blue-500 rounded-full"></span> Next.js 14 / React Framework</li>
-                <li className="flex items-center gap-2"><span className="w-2 h-2 bg-blue-500 rounded-full"></span> Tailwind CSS Responsive Design</li>
-                <li className="flex items-center gap-2"><span className="w-2 h-2 bg-blue-500 rounded-full"></span> Fluid Motion UI Custom Animations</li>
+                <li className="flex items-center gap-2"><span className="w-2 h-2 bg-blue-500 rounded-full"></span> Next.js 15 App Router &amp; React 19</li>
+                <li className="flex items-center gap-2"><span className="w-2 h-2 bg-blue-500 rounded-full"></span> TypeScript &amp; Tailwind CSS Design</li>
+                <li className="flex items-center gap-2"><span className="w-2 h-2 bg-blue-500 rounded-full"></span> Framer Motion Interactive UI</li>
               </ul>
             </HoverCard>
 
@@ -187,14 +204,14 @@ export default function AboutClient() {
               <div className="bg-green-100 dark:bg-green-900/30 w-14 h-14 rounded-full flex items-center justify-center mb-6">
                 <FaLaptopCode className="h-7 w-7 text-green-600" />
               </div>
-              <h3 className="text-2xl font-bold mb-3">Backend & Database</h3>
+              <h3 className="text-2xl font-bold mb-3">MERN Stack Backend &amp; APIs</h3>
               <p className="text-gray-500 dark:text-gray-400 mb-4 text-sm">
-                Developing secure custom servers capable of managing student enrollment databases, data handling pipelines, and real-time operations.
+                Developing secure custom Node.js and MongoDB backend systems for student ERP dashboards, e-commerce catalogs, real-time chat, and browser automation.
               </p>
               <ul className="text-gray-700 dark:text-gray-300 space-y-2 font-medium text-sm">
-                <li className="flex items-center gap-2"><span className="w-2 h-2 bg-green-500 rounded-full"></span> Node.js / Express Server Systems</li>
-                <li className="flex items-center gap-2"><span className="w-2 h-2 bg-green-500 rounded-full"></span> MongoDB Encrypted Databases</li>
-                <li className="flex items-center gap-2"><span className="w-2 h-2 bg-green-500 rounded-full"></span> JWT Access and Secure Authorization</li>
+                <li className="flex items-center gap-2"><span className="w-2 h-2 bg-green-500 rounded-full"></span> Node.js, Express &amp; REST / GraphQL APIs</li>
+                <li className="flex items-center gap-2"><span className="w-2 h-2 bg-green-500 rounded-full"></span> MongoDB &amp; PostgreSQL Databases</li>
+                <li className="flex items-center gap-2"><span className="w-2 h-2 bg-green-500 rounded-full"></span> Socket.io Real-Time &amp; JWT Security</li>
               </ul>
             </HoverCard>
 
@@ -202,14 +219,14 @@ export default function AboutClient() {
               <div className="bg-purple-100 dark:bg-purple-900/30 w-14 h-14 rounded-full flex items-center justify-center mb-6">
                 <FaRocket className="h-7 w-7 text-purple-600" />
               </div>
-              <h3 className="text-2xl font-bold mb-3">Local SEO Optimization</h3>
+              <h3 className="text-2xl font-bold mb-3">Technical SEO, E-Commerce &amp; AI</h3>
               <p className="text-gray-500 dark:text-gray-400 mb-4 text-sm">
-                Integrating advanced schema tags, Core Web Vitals optimizations, and localized keyword architectures to rank businesses at the top of Google.
+                Integrating structured data (JSON-LD), programmatic local SEO, Razorpay/Stripe checkouts, and Gemini AI chatbots to turn search traffic into customers.
               </p>
               <ul className="text-gray-700 dark:text-gray-300 space-y-2 font-medium text-sm">
-                <li className="flex items-center gap-2"><span className="w-2 h-2 bg-purple-500 rounded-full"></span> Programmatic Local SEO Architectures</li>
-                <li className="flex items-center gap-2"><span className="w-2 h-2 bg-purple-500 rounded-full"></span> Server-Side Rendering (SSR) Speed</li>
-                <li className="flex items-center gap-2"><span className="w-2 h-2 bg-purple-500 rounded-full"></span> Razorpay & Stripe Gateway Links</li>
+                <li className="flex items-center gap-2"><span className="w-2 h-2 bg-purple-500 rounded-full"></span> Technical, National &amp; Local SEO</li>
+                <li className="flex items-center gap-2"><span className="w-2 h-2 bg-purple-500 rounded-full"></span> Razorpay &amp; Stripe Payment Gateways</li>
+                <li className="flex items-center gap-2"><span className="w-2 h-2 bg-purple-500 rounded-full"></span> AI Chatbots &amp; Puppeteer Automation</li>
               </ul>
             </HoverCard>
           </StaggerGrid>
@@ -218,17 +235,16 @@ export default function AboutClient() {
         {/* 6. EXPERIENCE */}
         <SectionFadeIn className="mb-24" delay={0.4}>
           <HeadingFadeInUp className="text-3xl font-bold text-center mb-10">
-            Professional Portfolio & Milestones
+            Professional Portfolio &amp; Milestones
           </HeadingFadeInUp>
 
           <StaggerGrid className="max-w-4xl mx-auto space-y-8">
-             {/* ... Your Experience Cards ... */}
-             <HoverCardSmall className="relative bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg overflow-hidden group">
+            <HoverCardSmall className="relative bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg overflow-hidden group">
               <div className="absolute left-0 top-0 h-full w-2 bg-blue-600 group-hover:w-3 transition-all"></div>
               <div className="flex flex-col md:flex-row justify-between mb-4 items-start md:items-center">
                 <div>
-                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white">Lead Website Developer & Infrastructure Consultant</h3>
-                  <p className="text-blue-600 font-bold text-lg">ABC & Rapti Institute (Saharanpur Regional Hub)</p>
+                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white">Lead Website Developer &amp; Infrastructure Consultant</h3>
+                  <p className="text-blue-600 font-bold text-lg">ABC &amp; Rapti Institute (Saharanpur Regional Hub)</p>
                 </div>
                 <span className="bg-blue-50 text-blue-700 px-4 py-1 rounded-full text-sm font-semibold mt-2 md:mt-0">2025 - Present</span>
               </div>
@@ -247,15 +263,15 @@ export default function AboutClient() {
               <div className="absolute left-0 top-0 h-full w-2 bg-green-500 group-hover:w-3 transition-all"></div>
               <div className="flex flex-col md:flex-row justify-between mb-4 items-start md:items-center">
                 <div>
-                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white">Freelance Full Stack Developer & SEO Consultant</h3>
-                  <p className="text-green-600 font-bold text-lg">Remote Contracting Services (Saharanpur / Haridwar / Dehradun)</p>
+                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white">Freelance Full Stack Developer &amp; SEO Consultant</h3>
+                  <p className="text-green-600 font-bold text-lg">WebContractor — Remote &amp; Regional Client Projects (Pan-India &amp; UK)</p>
                 </div>
-                <span className="bg-green-50 text-green-700 px-4 py-1 rounded-full text-sm font-semibold mt-2 md:mt-0">2020 - 2023</span>
+                <span className="bg-green-50 text-green-700 px-4 py-1 rounded-full text-sm font-semibold mt-2 md:mt-0">2022 - Present</span>
               </div>
               <ul className="space-y-2 text-gray-600 dark:text-gray-400 text-sm">
-                <li>• Designed and deployed <strong>15+ custom e-commerce platforms</strong> and business portfolios maximizing lead conversion properties.</li>
-                <li>• Programmed seamless transactions by integrating secure payment gateways including Razorpay and Stripe API layers.</li>
-                <li>• Boosted map display conversions for local enterprises across Uttar Pradesh and Uttarakhand through precise geographic markup structures.</li>
+                <li>• Designed and deployed <strong>custom e-commerce platforms, real estate portals, and business websites</strong> using Next.js, React, and the MERN stack.</li>
+                <li>• Integrated secure payment gateways including Razorpay and Stripe alongside custom admin dashboards for order and inventory management.</li>
+                <li>• Shared real-world web development builds, coding insights, and client case studies regularly on <a href="https://www.instagram.com/shivanshdeveloper" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 font-semibold hover:underline">Instagram (@shivanshdeveloper)</a> and <a href="https://github.com/ShivanshDeveloper1" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 font-semibold hover:underline">GitHub</a>.</li>
               </ul>
             </HoverCardSmall>
           </StaggerGrid>
@@ -267,9 +283,9 @@ export default function AboutClient() {
             <RotateIconDiv className="inline-block p-4 rounded-full bg-gray-100 dark:bg-gray-800 mb-4">
               <FaGraduationCap className="text-4xl text-gray-700 dark:text-gray-300" />
             </RotateIconDiv>
-            <h2 className="text-2xl font-bold mb-2">Self-Taught Full Stack Software Developer</h2>
-            <p className="text-blue-600 font-medium text-lg">J.V Jain College, Saharanpur • Class of 2024</p>
-            <p className="text-gray-500 text-sm mt-2">Specialized in Web Application Frameworks & Information Technology</p>
+            <h2 className="text-2xl font-bold mb-2">Full-Stack Software &amp; Web Developer</h2>
+            <p className="text-blue-600 font-medium text-lg">J.V. Jain College, Saharanpur • Class of 2024</p>
+            <p className="text-gray-500 text-sm mt-2">Specialized in Next.js, MERN Stack Web Application Frameworks &amp; Information Technology</p>
           </div>
         </SectionFadeIn>
       </div>

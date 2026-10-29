@@ -48,23 +48,23 @@ const PersonalImage = () => {
   };
 
   return (
-    <main ref={ref} className='min-h-[50vh] flex flex-col md:flex-row justify-center items-center gap-10 md:gap-16 max-w-7xl mx-auto px-6 md:px-20 py-10 overflow-hidden'>
+    <section ref={ref} className='min-h-[50vh] flex flex-col md:flex-row justify-center items-center gap-10 md:gap-16 max-w-7xl mx-auto px-6 md:px-20 py-10 overflow-hidden'>
       
       {/* Left Column: Text Content */}
       <motion.div 
         style={{ y: yText, opacity }}
         className='flex-1'
       >
-        <h1 className='text-yellow-600 tracking-[0.3rem] font-medium uppercase text-base'>
+        <span className='block text-yellow-600 tracking-[0.3rem] font-medium uppercase text-base'>
           WEB DEVELOPMENT
-        </h1>
+        </span>
         
-        <p className='text-4xl font-extrabold tracking-tight leading-tight mt-2 dark:text-white text-black'> 
+        <h2 className='text-4xl font-extrabold tracking-tight leading-tight mt-2 dark:text-white text-black'> 
           <span className='bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-600 bg-clip-text text-transparent'>
             Web Scraping 
           </span> 
           & Data Automation.
-        </p>
+        </h2>
         
         <hr className='font-bold my-4 border-gray-700' />
 
@@ -93,7 +93,7 @@ const PersonalImage = () => {
       >
         <div className="relative w-fit group">
           <Image
-            alt="Profile Image"
+            alt="Shivansh Singh - Freelance Full-Stack Web Developer"
             src="/Personal_Image.jpeg"
             width={400}
             height={400}
@@ -122,7 +122,7 @@ const PersonalImage = () => {
         </div>
       </motion.div>
 
-    </main>
+    </section>
   )
 }
 

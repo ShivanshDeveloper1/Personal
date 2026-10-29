@@ -50,9 +50,9 @@ const TechnologyUsed = () => {
     <div className="w-full py-16 min-h-screen">
 
       {/* TECHNOLOGIES USED */}
-      <h1 className="text-3xl md:text-4xl font-archivo-black text-center mb-10">
+      <h2 className="text-3xl md:text-4xl font-archivo-black text-center mb-10">
         Technologies Used
-      </h1>
+      </h2>
 
       {/* Carousel Container */}
       <div className="relative w-full overflow-hidden flex py-6 rounded-xl border border-gray-200">
@@ -115,7 +115,12 @@ const TechnologyUsed = () => {
                 Still have questions?
               </h3>
 
-              <button className="flex items-center gap-3 border border-gray-300 rounded-full px-5 py-2.5 hover:opacity-70 transition-opacity duration-200 group">
+              <a
+                href="https://wa.me/917618550475"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 border border-gray-300 rounded-full px-5 py-2.5 hover:opacity-70 transition-opacity duration-200 group"
+              >
 
                 <MessageCircle className="w-5 h-5 group-hover:scale-110 transition-transform" />
 
@@ -123,7 +128,7 @@ const TechnologyUsed = () => {
                   Ask us on WhatsApp
                 </span>
 
-              </button>
+              </a>
 
             </div>
           </div>

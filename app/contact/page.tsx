@@ -1,54 +1,53 @@
 import type { Metadata } from "next";
 import ContactClient from "@/app/components/(contact)/ContactForm";
+import { SITE_URL, safeJsonLd } from "@/lib/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://webcontractor.in"),
-  title: "Contact Shivansh Singh | Best Web Developer in Saharanpur, Haridwar & Dehradun",
-  description: "Get in touch with Shivansh Singh, a Full Stack Web Developer specializing in Next.js, React, MERN Stack, high-converting e-commerce sites, and local SEO services across Saharanpur, Haridwar, Dehradun, Roorkee, and Yamunanagar.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    absolute: "Contact Shivansh Singh | Hire a Freelance Web Developer in India",
+  },
+  description:
+    "Get in touch with Shivansh Singh, a freelance Full-Stack Web Developer building Next.js websites, custom e-commerce stores, and business portals across India and in Saharanpur, Haridwar & Dehradun.",
   keywords: [
+    "Contact Shivansh Singh",
+    "Hire a freelance web developer",
+    "Freelance web developer in India",
     "Contact Web Developer Saharanpur",
     "Web Developer in Saharanpur",
     "Website Developer in Saharanpur",
-    "Best Web Developer in Saharanpur",
     "Freelance Web Developer in Saharanpur",
-    "Website Designer in Saharanpur",
     "Web Developer in Haridwar",
-    "Website Developer in Haridwar",
     "Web Developer in Dehradun",
-    "Website Developer in Dehradun",
-    "Next.js Developer Saharanpur",
-    "React Developer Uttarakhand",
-    "MERN Stack Developer Roorkee",
-    "Ecommerce Website Developer Yamunanagar",
+    "Next.js Developer India",
     "Business Website Developer",
-    "SEO Expert in Saharanpur",
-    "Hire Web Developer India",
-    "Contact Website Developer",
     "Custom Website Development",
   ],
   alternates: {
-    canonical: "https://webcontractor.in/contact",
+    canonical: `${SITE_URL}/contact`,
   },
   openGraph: {
-    title: "Contact Shivansh Singh | Full Stack Web Developer",
-    description: "Ready to grow your local business? Contact me for fast Next.js sites, custom e-commerce stores, coaching institute management portals, or advanced SEO services.",
-    url: "https://webcontractor.in/contact",
-    siteName: "WebContractor",
+    title: "Contact Shivansh Singh | Freelance Full-Stack Web Developer",
+    description:
+      "Ready to launch or upgrade your business website? Contact Shivansh Singh for fast Next.js sites, custom e-commerce stores, coaching institute portals, or SEO services.",
+    url: `${SITE_URL}/contact`,
+    siteName: "WebContractor — Shivansh Singh",
     type: "website",
     images: [
       {
-        url: "/og-image.jpg",
+        url: `${SITE_URL}/og-image.jpg`,
         width: 1200,
         height: 630,
-        alt: "Contact Shivansh Singh - Web Contractor",
+        alt: "Contact Shivansh Singh - Freelance Web Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Contact Shivansh Singh | Freelance Web Developer",
-    description: "Get in touch for custom high-performance web development and strategic local SEO services.",
-    images: ["/og-image.jpg"],
+    description:
+      "Get in touch for custom high-performance website development, e-commerce stores, and technical SEO services.",
+    images: [`${SITE_URL}/og-image.jpg`],
   },
   robots: {
     index: true,
@@ -56,47 +55,81 @@ export const metadata: Metadata = {
   },
 };
 
-const unifiedSchema = [
-  {
-    "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "name": "Contact Shivansh Singh",
-    "url": "https://webcontractor.in/contact",
-    "description": "Get in touch with Shivansh Singh for custom business web applications, Next.js architecture, and SEO engineering services."
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Shivansh - Web Developer",
-    "url": "https://webcontractor.in",
-    "founder": {
-      "@type": "Person",
-      "name": "Shivansh Singh"
+const unifiedSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": `${SITE_URL}/contact/#contactpage`,
+      name: "Contact Shivansh Singh — Freelance Web Developer",
+      url: `${SITE_URL}/contact`,
+      description:
+        "Get in touch with Shivansh Singh for custom business websites, e-commerce platforms, Next.js web applications, and SEO services.",
+      mainEntity: {
+        "@id": `${SITE_URL}/#person`,
+      },
     },
-    "telephone": "+917618550475",
-    "email": "shivanshsingh4539@gmail.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Saharanpur",
-      "addressRegion": "Uttar Pradesh",
-      "addressCountry": "India"
+    {
+      "@type": "ProfessionalService",
+      "@id": `${SITE_URL}/#service`,
+      name: "Shivansh Singh - Freelance Web Developer",
+      url: SITE_URL,
+      image: `${SITE_URL}/og-image.jpg`,
+      founder: {
+        "@type": "Person",
+        "@id": `${SITE_URL}/#person`,
+        name: "Shivansh Singh",
+      },
+      telephone: "+91-7618550475",
+      email: "shivanshsingh4539@gmail.com",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Saharanpur",
+        addressRegion: "Uttar Pradesh",
+        postalCode: "247001",
+        addressCountry: "IN",
+      },
+      areaServed: [
+        { "@type": "Country", name: "India" },
+        { "@type": "City", name: "Saharanpur" },
+        { "@type": "City", name: "Haridwar" },
+        { "@type": "City", name: "Dehradun" },
+        { "@type": "City", name: "Roorkee" },
+        { "@type": "City", name: "Yamuna Nagar" },
+      ],
+      sameAs: [
+        "https://github.com/ShivanshDeveloper1",
+        "https://www.linkedin.com/in/shivansh-singh-bb1b0b328/",
+        "https://www.instagram.com/shivanshdeveloper",
+        "https://www.youtube.com/@Shivanshdevloper",
+      ],
+      serviceType: [
+        "Website Development",
+        "Ecommerce Development",
+        "SEO Services",
+        "Next.js Development",
+        "React Development",
+      ],
     },
-    "areaServed": [
-      "Saharanpur",
-      "Haridwar",
-      "Dehradun",
-      "Roorkee",
-      "Yamunanagar"
-    ],
-    "serviceType": [
-      "Website Development",
-      "Ecommerce Development",
-      "SEO Services",
-      "Next.js Development",
-      "React Development"
-    ]
-  }
-];
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: SITE_URL,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Contact",
+          item: `${SITE_URL}/contact`,
+        },
+      ],
+    },
+  ],
+};
 
 export default function ContactPage() {
   return (
@@ -104,7 +137,7 @@ export default function ContactPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(unifiedSchema),
+          __html: safeJsonLd(unifiedSchema),
         }}
       />
       <ContactClient />

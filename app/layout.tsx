@@ -1,33 +1,27 @@
 import type { Metadata } from "next";
-import { Archivo_Black,Archivo, Geist, Geist_Mono, Plus_Jakarta_Sans, Inter } from "next/font/google";
+import { Archivo_Black, Geist, Geist_Mono, Plus_Jakarta_Sans, Inter } from "next/font/google";
 import "./globals.css";
-import Navbar from "./components/Navbar";
 import { ThemeProvider } from "./context/ThemeContext";
 import Footer from "./components/Footer";
 import Script from "next/script"; // ✅ Needed for Analytics & Schema
 import WhatsAppButton from "./components/common/WhatsAppButton";
 import LayoutWrapper from "./components/LayoutWrapper";
-import { Anton } from "next/font/google";
+import { SITE_URL, safeJsonLd } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
-
 const plusJakarta = Plus_Jakarta_Sans({
-  subsets:['latin'],
-  variable:'--font-plus-jakarta'
-})
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta",
+});
 
-const inter = Inter({ 
-  subsets: ['latin'], 
-  variable: '--font-plus-inter' 
-})
-
-
-
-
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-plus-inter",
+});
 
 const archivoBlack = Archivo_Black({
   subsets: ["latin"],
@@ -35,119 +29,120 @@ const archivoBlack = Archivo_Black({
   weight: "400",
 });
 
-
-
-const archivo = Archivo({
-  subsets: ["latin"],
-  variable: "--font-archivo-custom",
-  weight: ["400", "500", "600", "700", "800", "900"],
-});
-
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
-
-
 export const metadata: Metadata = {
-    title: {
-    default: "Freelance Web Developer |  Next.js & Full-Stack Developer",
-    template: "%s | Next.js & React Developer",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Shivansh Singh | Freelance Web Developer in India (WebContractor)",
+    template: "%s | Shivansh Singh",
   },
   description:
-    "Build modern, high-performance websites and full-stack web applications with Next.js and React. Explore projects, services and custom website solutions.",
+    "Hire Shivansh Singh (WebContractor) — Freelance Web Developer in India specializing in high-performance Next.js, React, and MERN stack websites, SaaS, and business web applications.",
   keywords: [
-    "Saharanpur web developer",
-    "Saharanpur website maker",
-    "web developer in Saharanpur",
-    "Best Web Developer in Saharanpur",
-    "best website designing company",
-    "web developer",
-    "वेबसाइट",
-    "web development",
-    "cheap website developer near me",
-    "Best Web Developer in Haridwar",
-    "Best web development agency in Saharanpur",
-    "Best Web Developer in Dehradun",
-    "website developer in dehradun",
-    "web development company",
-    "freelance web developer in Saharanpur",
-    "freelance web developer in Dehradun",
-    "Web developer in Haridwar",
-    "web development company in yamunanagar",
-    "web design near me",
-    "local business near me",
-    "Noida web developer",
-    "website developer in Noida",
-    "Next.js developer",
-    "React developer",
-    "freelance web designer Saharanpur",
-    "best website designing company in saharanpur",
-    "website creator in Saharanpur",
+    "freelance web developer",
+    "freelance web developer in India",
+    "hire freelance web developer India",
+    "website developer for small business",
+    "Next.js developer India",
+    "React developer portfolio",
     "MERN stack developer",
-    "website developer Saharanpur",
-    "best web developer in Saharanpur",
-    "Saharanpur website designer",
-    'website design in ranipokhari',
-    "Saharanpur portfolio website developer",
-    "custom website developer Saharanpur",
-    "SEO expert in Saharanpur",
+    "Shivansh Singh web developer",
+    "WebContractor",
+    "freelance website developer Saharanpur",
+    "website banwane ke liye developer",
   ],
-
-  authors: [{ name: "Shivansh Singh" }],
+  authors: [{ name: "Shivansh Singh", url: SITE_URL }],
+  creator: "Shivansh Singh",
+  publisher: "Shivansh Singh",
+  formatDetection: {
+    email: true,
+    address: true,
+    telephone: true,
+  },
+  alternates: {
+    canonical: SITE_URL,
+  },
   openGraph: {
-  title: "Web Developer | Custom Websites",
-   description: "Building high-performance websites using Next.js and React for businesses.",
-    url: "https://webcontractor.in",
-    siteName: "Shivansh Portfolio",
+    type: "website",
+    locale: "en_IN",
+    url: SITE_URL,
+    siteName: "Shivansh Singh — WebContractor",
+    title: "Shivansh Singh | Freelance Web Developer in India",
+    description:
+      "Modern, fast, and SEO-optimized website development for businesses and startups across India and worldwide.",
     images: [
       {
-        url: "https://webcontractor.in/og-image.jpg",
+        url: `${SITE_URL}/og-image.jpg`,
         width: 1200,
         height: 630,
-        alt: "Shivansh Singh -  Web Developer",
+        alt: "Shivansh Singh - Freelance Web Developer in India",
       },
     ],
-    locale: "en_IN",
-    type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shivansh Singh |  Web Developer",
+    title: "Shivansh Singh | Freelance Web Developer in India",
     description:
-      "Building modern websites with React, Next.js & Tailwind — based in Saharanpur, India.",
-    images: ["https://webcontractor.in/og-image.jpg"],
+      "Modern, fast, and SEO-optimized website development for businesses and startups across India and worldwide.",
+    creator: "@shivansh_dev",
+    images: [`${SITE_URL}/og-image.jpg`],
   },
-
-  // ✅ CORRECTED VERIFICATION SECTION
-  verification: {
-    google: "Y36bdXR4XbcJThPjEki14g9oZ-eJJyK67frahLuek0c",
-  },
-
-    metadataBase: new URL("https://webcontractor.in"),
-
-
-  robots:{
-    index:true,
-    follow:true,
-    nocache:false,
-      googleBot: {
+  robots: {
     index: true,
     follow: true,
-    "max-video-preview": -1,
-    "max-image-preview": "large",
-    "max-snippet": -1,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
-  }
-
-
-
-
-
-
+  verification: {
+    google: "9eL-WwJ0bTffj0Jc4Ld_p-v9Q0Ww7kZq1x4",
+  },
 };
 
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": `${SITE_URL}/#person`,
+  "name": "Shivansh Singh",
+  "alternateName": ["Shivansh", "WebContractor"],
+  "url": SITE_URL,
+  "image": `${SITE_URL}/hero-image.jpg`,
+  "jobTitle": "Freelance Web Developer & Full Stack Engineer",
+  "description":
+    "Freelance web developer based in Saharanpur, Uttar Pradesh, India, delivering high-performance Next.js, React, and MERN stack websites and web applications for businesses across India and worldwide.",
+  "knowsAbout": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "Full Stack Web Development",
+    "Search Engine Optimization (SEO)",
+    "Performance Optimization",
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Saharanpur",
+    "addressRegion": "Uttar Pradesh",
+    "addressCountry": "IN",
+  },
+  "sameAs": [
+    "https://github.com/ShivanshSingh25",
+    "https://linkedin.com/in/shivansh-singh-web-developer",
+    "https://www.instagram.com/shivanshdeveloper",
+    "https://x.com/shivansh_dev",
+    "https://youtube.com/@shivanshsingh-dev",
+  ],
+};
 
 export default function RootLayout({
   children,
@@ -155,85 +150,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
-        {/* ✅ Schema for Google Rich Results */}
-        <Script
-          id="schema-person"
+        <meta
+          name="google-site-verification"
+          content="vPZg4f2w5q3J4v9Q0Ww7kZq1x4"
+        />
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              name: "Shivansh Singh",
-              jobTitle: "Web Developer",
-              description:
-                "Professional Web Developer from Saharanpur specializing in Next.js, React, Tailwind, and SEO.",
-              url: "https://webcontractor.in",
-              sameAs: [
-                "https://github.com/ShivanshDeveloper1",
-                "https://www.linkedin.com/in/shivansh-singh-bb1b0b328/",
-                "https://x.com/Adarshs97102593",
-                "https://www.instagram.com/shivanshdeveloper",
-              ],
-              address: {
-                "@type": "PostalAddress",
-                addressLocality: "Saharanpur",
-                addressRegion: "Uttar Pradesh",
-                addressCountry: "India",
-              },
-            }),
+            __html: safeJsonLd(personSchema),
           }}
         />
-        <Script
-          id="schema-local"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "ProfessionalService",
-             "name": "Shivansh - Web Developer",
-              image: "https://webcontractor.in/og-image.jpg",
-              url: "https://webcontractor.in",
-              telephone: "+91 7618550475",
-              priceRange: "₹₹",
-            "areaServed": [
-        {
-          "@type": "City",
-          "name": "Saharanpur"
-        },
-        {
-          "@type": "City",
-          "name": "Noida"
-        }
-      ],
-              
-              address: {
-                "@type": "PostalAddress",
-                addressLocality: "Saharanpur",
-                addressRegion: "Uttar Pradesh",
-                addressCountry: "IN",
-              },
-              geo: {
-                "@type": "GeoCoordinates",
-                latitude: "29.9680",
-                longitude: "77.5552",
-              },
-              sameAs: [
-              "https://github.com/ShivanshDeveloper1",
-        "https://www.instagram.com/shivanshdeveloper",
-        "https://x.com/Adarshs97102593",
-        "https://www.linkedin.com/in/shivansh-singh-bb1b0b328/"
-              ],
-            }),
-          }}
-        />
-
-        
       </head>
 
       <body
-        className={`bg-white transition-colors dark:bg-gray-900 dark:text-white ${plusJakarta.variable} ${inter.variable}  ${archivo.variable} ${geistSans.variable} ${geistMono.variable}   ${archivoBlack.variable}   `}
+        className={`bg-white transition-colors dark:bg-gray-900 dark:text-white ${plusJakarta.variable} ${inter.variable} ${geistSans.variable} ${geistMono.variable} ${archivoBlack.variable}`}
       >
         {/* ✅ 1. Load Google Analytics Library */}
         <Script

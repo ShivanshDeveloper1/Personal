@@ -6,7 +6,7 @@ import Navbar from "./Navbar";
 export default function LayoutWrapper({
   children,
 }: {
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }) {
   const pathname = usePathname();
 
@@ -17,9 +17,7 @@ export default function LayoutWrapper({
     <>
       {!hideNavbar && <Navbar />}
 
-      <main className={!hideNavbar ? "" : ""}>
-        {children}
-      </main>
+      {children && <main className={!hideNavbar ? "" : ""}>{children}</main>}
     </>
   );
 }

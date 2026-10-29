@@ -1,12 +1,26 @@
+export interface ProjectSection {
+  heading: string;
+  paragraph: string;
+}
+
 export interface Project {
   title: string;
-  slug:string;
+  slug: string;
   description: string;
   technologies: string[];
   githubLink: string;
-  bgGradient:String,
+  bgGradient: string;
   demoLink: string;
   image: string;
+  images?: string[];
+  sections?: ProjectSection[];
+  details?: string[];
+  categories?: string[];
+  city?: string;
+  flagship?: boolean;
+  seo?: {
+    secondaryKeywords?: string[];
+  };
 }
 
 export interface Blog {

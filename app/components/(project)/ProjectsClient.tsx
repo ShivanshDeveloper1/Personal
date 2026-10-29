@@ -44,7 +44,14 @@ export default function ProjectsClient() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.1 }}
       >
-        A selection of real-world applications, localized enterprise platforms, and automated software architectures built to solve complex business operations.
+        Explore live client websites, custom e-commerce stores, coaching institute portals, and full-stack web applications built as part of my{" "}
+        <Link
+          href="/service/web-development"
+          className="text-indigo-600 dark:text-indigo-400 hover:underline font-medium"
+        >
+          freelance web development services
+        </Link>
+        .
       </motion.p>
 
       {/* Projects Grid */}
@@ -87,7 +94,7 @@ export default function ProjectsClient() {
                   <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl border border-white/20 bg-white dark:bg-gray-900">
                     <Image
                       src={project.image}
-                      alt={`Screenshot of project: ${project.title}`}
+                      alt={`${project.title} — ${project.categories?.join(", ") || "Web Development"} Project by Shivansh Singh`}
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"
                       className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
@@ -99,9 +106,9 @@ export default function ProjectsClient() {
                 {/* Data Context Area Below Image */}
                 <div className="mt-6 flex flex-col space-y-3 px-1 flex-grow justify-between">
                   <div>
-                    <h3 className="text-2xl font-bold text-gray-900 dark:text-white transition-colors group-hover:text-indigo-500">
+                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white transition-colors group-hover:text-indigo-500">
                       {project.title}
-                    </h3>
+                    </h2>
                     <p className="text-gray-600 dark:text-gray-400 text-sm mt-2 leading-relaxed line-clamp-2">
                       {project.description}
                     </p>
