@@ -18,6 +18,10 @@ export interface Project {
   categories?: string[];
   city?: string;
   flagship?: boolean;
+  seoTitle?: string;
+  seoDescription?: string;
+  focusKeywords?: string[];
+  faqs?: { question: string; answer: string }[];
   seo?: {
     secondaryKeywords?: string[];
   };

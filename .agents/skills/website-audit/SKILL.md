@@ -1,4 +1,4 @@
-Based on my repository inspection, I now have a comprehensive understanding of the project. Here is my complete audit report.
+<!-- Based on my repository inspection, I now have a comprehensive understanding of the project. Here is my complete audit report.
 
 ---
 
@@ -371,4 +371,4 @@ curl -I https://webcontractor.in/og-image.jpg
 | Performance config | Partial | Yes — fonts optimized; images not configured |
 | Accessibility | Partial | Yes — semantic HTML present; contrast untested |
 
-**Important:** I cannot verify Lighthouse scores, Core Web Vitals, indexing status, or agent success rates without running the site live. All performance and accessibility claims beyond what's visible in source code are **suspected, not confirmed**.
+**Important:** I cannot verify Lighthouse scores, Core Web Vitals, indexing status, or agent success rates without running the site live. All performance and accessibility claims beyond what's visible in source code are **suspected, not confirmed**. -->

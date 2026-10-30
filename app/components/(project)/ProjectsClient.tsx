@@ -27,9 +27,13 @@ export default function ProjectsClient() {
   };
 
   return (
-    <div className="container max-w-7xl mx-auto py-16 px-4">
+    <section
+      aria-labelledby="projects-portfolio-heading"
+      className="container max-w-7xl mx-auto py-16 px-4"
+    >
       {/* Header Section */}
       <motion.h1
+        id="projects-portfolio-heading"
         className="text-4xl pt-24 md:text-5xl font-extrabold mb-4 text-center bg-gradient-to-r from-purple-500 via-indigo-500 to-blue-500 bg-clip-text text-transparent font-jakarta"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -65,9 +69,12 @@ export default function ProjectsClient() {
           const bgStyle =
             project.bgGradient ||
             DEFAULT_GRADIENTS[index % DEFAULT_GRADIENTS.length];
+          const technologies = Array.isArray(project.technologies)
+            ? project.technologies
+            : [];
 
           return (
-            <motion.div
+            <motion.article
               key={project.slug || index}
               variants={fadeInUp}
               className="group flex flex-col"
@@ -75,6 +82,7 @@ export default function ProjectsClient() {
               {/* Outer Card wrapped in Next.js Link */}
               <Link
                 href={`/projects/${project.slug}`}
+                aria-label={`${project.title} — View Web Development Case Study`}
                 className="flex flex-col h-full cursor-pointer"
               >
                 {/* Premium Image Frame with Gradient */}
@@ -93,10 +101,10 @@ export default function ProjectsClient() {
                   {/* Inner Image Container */}
                   <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl border border-white/20 bg-white dark:bg-gray-900">
                     <Image
-                      src={project.image}
-                      alt={`${project.title} — ${project.categories?.join(", ") || "Web Development"} Project by Shivansh Singh`}
+                      src={project.image || "/projects/main.png"}
+                      alt={`${project.title} — ${project.categories?.join(", ") || "Web Development"} Case Study by Shivansh Singh`}
                       fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 600px"
                       className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                       priority={index < 2}
                     />
@@ -116,7 +124,7 @@ export default function ProjectsClient() {
 
                   {/* Technologies List */}
                   <div className="flex flex-wrap gap-1.5 pt-1">
-                    {project.technologies.slice(0, 5).map((tech, techIndex) => (
+                    {technologies.slice(0, 5).map((tech, techIndex) => (
                       <span
                         key={techIndex}
                         className="px-2.5 py-1 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-md text-xs font-medium"
@@ -124,9 +132,9 @@ export default function ProjectsClient() {
                         {tech}
                       </span>
                     ))}
-                    {project.technologies.length > 5 && (
+                    {technologies.length > 5 && (
                       <span className="px-2.5 py-1 bg-gray-50 dark:bg-gray-800/50 text-gray-500 dark:text-gray-400 rounded-md text-xs font-medium">
-                        +{project.technologies.length - 5}
+                        +{technologies.length - 5}
                       </span>
                     )}
                   </div>
@@ -136,12 +144,13 @@ export default function ProjectsClient() {
                     {project.githubLink && (
                       <button
                         type="button"
+                        aria-label={`View source code for ${project.title} on GitHub`}
                         onClick={(e) =>
                           handleExternalClick(e, project.githubLink!)
                         }
                         className="flex items-center gap-1.5 text-sm font-semibold text-gray-500 hover:text-black dark:hover:text-white transition-colors"
                       >
-                        <FaGithub className="h-4 w-4" />
+                        <FaGithub className="h-4 w-4" aria-hidden="true" />
                         <span>Source Code</span>
                       </button>
                     )}
@@ -149,22 +158,26 @@ export default function ProjectsClient() {
                     {project.demoLink && (
                       <button
                         type="button"
+                        aria-label={`Launch live website for ${project.title}`}
                         onClick={(e) =>
                           handleExternalClick(e, project.demoLink)
                         }
                         className="flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300 transition-colors"
                       >
                         <span>Launch Live</span>
-                        <FaExternalLinkAlt className="h-3.5 w-3.5" />
+                        <FaExternalLinkAlt
+                          className="h-3.5 w-3.5"
+                          aria-hidden="true"
+                        />
                       </button>
                     )}
                   </div>
                 </div>
               </Link>
-            </motion.div>
+            </motion.article>
           );
         })}
       </motion.div>
-    </div>
+    </section>
   );
 }
