@@ -73,7 +73,7 @@ export default function Navbar() {
                     absolute
                     left-0
                     top-full
-                    mt-1
+            
                     hidden
                     group-hover:block
                     min-w-[260px]
