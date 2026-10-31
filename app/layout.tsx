@@ -7,6 +7,7 @@ import Script from "next/script"; // ✅ Needed for Analytics & Schema
 import WhatsAppButton from "./components/common/WhatsAppButton";
 import LayoutWrapper from "./components/LayoutWrapper";
 import { SITE_URL, safeJsonLd } from "@/lib/site";
+import CallButton from "./components/common/CallButton";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -188,6 +189,7 @@ export default function RootLayout({
           <main className="min-h-screen ">{children}</main>
           <Footer />
           <WhatsAppButton phoneNumber="917618550475" />
+          <CallButton phoneNumber="917618550475" />
         </ThemeProvider>
       </body>
     </html>
