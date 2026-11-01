@@ -1,128 +1,138 @@
 import React from "react";
 import type { Metadata } from "next";
 import { cache } from "react";
-
 import { notFound } from "next/navigation";
-import { Blog } from "@/models/Blog";
 import fs from "fs";
 import path from "path";
+import { Blog } from "@/models/Blog";
 import BlogClientWrapper from "@/app/components/(Blog)/BlogClientWrapper";
+import { SITE_URL, safeJsonLd } from "@/lib/site";
 
-// --- SMART PATH CHECKER (The Magic Fix) ---
 export const revalidate = 3600;
-// This function checks the REAL hard drive to see if the file exists.
-// If missing, it returns the default image.
+
 const getVerifiedPath = (originalPath: string) => {
   if (!originalPath) return "/main.png";
   if (originalPath.startsWith("http")) return originalPath;
 
-  // 1. Fix the "uploads" folder mismatch logic
   let clean = originalPath.replace("uploads/", "");
-  clean = clean.replace(/^\.?\//, ""); // Remove starting ./ or /
+  clean = clean.replace(/^\.?\//, "");
 
   try {
-    // 2. Check if file exists on the server's hard drive
     const publicDir = path.join(process.cwd(), "public");
     const fullPath = path.join(publicDir, clean);
 
     if (fs.existsSync(fullPath)) {
-      return `/${clean}`; // File exists! Return clean path.
+      return `/${clean}`;
     } else {
-      // File is missing! Return default so browser doesn't error.
-      // (Optional: Log to server console so YOU know it's missing)
-      // console.log(`[Server] Image missing: ${clean}, falling back to default.`);
       return "/main.png";
     }
   } catch (error) {
-    // If any error checking file, failsafe to default
     return "/main.png";
   }
 };
 
-// --- HELPER 1: For Google/SEO (Full HTTPS link) ---
 const getSeoUrl = (path: string) => {
-  const baseUrl = "https://webcontractor.in";
   const verifiedPath = getVerifiedPath(path);
-
   if (verifiedPath.startsWith("http")) return verifiedPath;
-  return `${baseUrl}${verifiedPath}`;
+  return `${SITE_URL}${verifiedPath}`;
 };
 
-// --- HELPER 2: For Display (Relative link) ---
 const getPost = cache((slug: string) => Blog.getBySlug(slug));
+
 const getDisplayUrl = (path: string) => {
   return getVerifiedPath(path);
 };
 
 // 1. DYNAMIC SEO METADATA
-export async function generateMetadata({ params }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const resolvedParams = await params;
   const decodedSlug = decodeURIComponent(resolvedParams.slug);
 
   const postData = await getPost(decodedSlug);
-  if (!postData) return { title: "Post Not Found" };
+  if (!postData) return { title: "Post Not Found | Shivansh Singh" };
 
   const { metadata } = postData.post;
-
-  // This will now ALWAYS be a valid link (real image or main.png)
   const seoImageUrl = getSeoUrl(metadata?.featuredImage?.url || "");
-  const authorName = metadata.author?.name || "Shivansh";
+  const authorName = metadata?.author?.name || "Shivansh Singh";
+  const postUrl = `${SITE_URL}/blogs/${decodedSlug}`;
+
+  const keywordsList =
+    metadata?.tags && metadata.tags.length > 0
+      ? metadata.tags
+      : [
+          metadata?.category || "Website Cost & ROI",
+          "Website Development Cost India",
+          "Next.js Developer India",
+          "WebContractor",
+        ];
 
   return {
-    title: metadata.title,
-    description: metadata.summary,
-    authors: [{ name: authorName }],
-    keywords: (
-      metadata.tags ?? [metadata.category, "Saharanpur Real Estate"]
-    ).join(", "),
+    title: `${metadata?.title} | Shivansh Singh (WebContractor)`,
+    description: metadata?.summary,
+    authors: [{ name: authorName, url: `${SITE_URL}/about` }],
+    keywords: keywordsList.join(", "),
+    alternates: {
+      canonical: postUrl,
+    },
     openGraph: {
-      title: metadata.title,
-      description: metadata.summary,
-      url: `https://webcontractor.in/blogs/${decodedSlug}`,
+      title: metadata?.title,
+      description: metadata?.summary,
+      url: postUrl,
+      siteName: "Shivansh Singh — WebContractor",
       images: [
         {
           url: seoImageUrl,
           width: 1200,
           height: 630,
-          alt: metadata.featuredImage.altText,
+          alt: metadata?.featuredImage?.altText || metadata?.title,
         },
       ],
       type: "article",
-      publishedTime: metadata.publishDate,
+      publishedTime: metadata?.publishDate,
+      modifiedTime: postData.updatedAt || metadata?.publishDate,
       authors: [authorName],
-      tags: metadata.tags,
-      section: metadata.category,
+      tags: metadata?.tags || [],
+      section: metadata?.category || "Website Cost & ROI",
     },
     twitter: {
       card: "summary_large_image",
-      title: metadata.title,
-      description: metadata.summary,
+      title: metadata?.title,
+      description: metadata?.summary,
       images: [seoImageUrl],
+      creator: "@shivansh_dev",
     },
   };
 }
 
 // 2. SERVER COMPONENT
-const SingleBlogPage = async ({ params }) => {
+export default async function SingleBlogPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const resolvedParams = await params;
   const decodedSlug = decodeURIComponent(resolvedParams.slug);
 
-  const postData = await getPost(decodedSlug)
+  const postData = await getPost(decodedSlug);
   if (!postData) notFound();
 
   const { metadata, body } = postData.post;
+  const postUrl = `${SITE_URL}/blogs/${decodedSlug}`;
 
-  const seoImageUrl = getSeoUrl(metadata.featuredImage.url);
-  const displayImageUrl = getDisplayUrl(metadata.featuredImage.url);
+  const seoImageUrl = getSeoUrl(metadata.featuredImage?.url || "");
+  const displayImageUrl = getDisplayUrl(metadata.featuredImage?.url || "");
 
   const cleanMetadata = {
     ...metadata,
     featuredImage: { ...metadata.featuredImage, url: displayImageUrl },
   };
-   // Fetch the pillar/cluster/related cards (see Blog.getRelatedBundle)
+
   const related = await Blog.getRelatedBundle(metadata);
 
-   // Reuse YOUR existing image checker so broken images fall back to /main.png
   const withImg = (c: any) => ({ ...c, image: getDisplayUrl(c.image) });
 
   const relatedForUI = {
@@ -131,77 +141,145 @@ const SingleBlogPage = async ({ params }) => {
     more: related.more.map(withImg),
   };
 
+  const authorName = metadata.author?.name || "Shivansh Singh";
+  const authorUrl = metadata.author?.url || `${SITE_URL}/about`;
+  const datePublished = metadata.publishDate || "2026-11-01";
+  const dateModified = postData.updatedAt || datePublished;
 
-  const authorName = metadata.author?.name || "Shivansh";
-
-  // --- 1. NewsArticle Schema ---
+  // 1. BlogPosting Schema
   const articleJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "NewsArticle",
+    "@type": "BlogPosting",
+    "@id": `${postUrl}#article`,
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": postUrl,
+    },
     "headline": metadata.title,
+    "description": metadata.summary,
     "image": [seoImageUrl],
-    "datePublished": metadata.publishDate,
+    "datePublished": datePublished,
+    "dateModified": dateModified,
+    "inLanguage": "en-IN",
+    "articleSection": metadata.category || "Website Cost & ROI",
+    "keywords": (metadata.tags || []).join(", "),
     "author": {
       "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
       "name": authorName,
-      "url": metadata.author?.url || "https://webcontractor.in/about",
+      "url": authorUrl,
     },
     "publisher": {
       "@type": "Organization",
-      "name": "Shivansh Portfolio",
-      "logo": { "@type": "ImageObject", "url": "https://webcontractor.in/icon.png" }
+      "name": "WebContractor",
+      "url": SITE_URL,
+      "logo": {
+        "@type": "ImageObject",
+        "url": `${SITE_URL}/icon.png`,
+      },
     },
-    "description": metadata.summary,
   };
 
-  // --- 2. Improved FAQ Schema Logic ---
- const faqBlock = body.find(block => block.type === "list" && block.items);
-  const faqItems = faqBlock ? faqBlock.items : [];
+  // 2. BreadcrumbList Schema (Hierarchy aware)
+  const breadcrumbElements: any[] = [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": SITE_URL,
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": `${SITE_URL}/blogs`,
+    },
+  ];
 
-  const faqJsonLd = faqItems.length > 0 ? {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqItems.map(item => {
-      // 1. Remove Markdown bold stars
-      const cleanItem = item.replace(/\*\*/g, "");
-      
-      // 2. Split by the question mark
+  if (metadata.contentType === "supporting" && related.pillar) {
+    breadcrumbElements.push({
+      "@type": "ListItem",
+      "position": 3,
+      "name": related.pillar.title,
+      "item": `${SITE_URL}/blogs/${related.pillar.slug}`,
+    });
+    breadcrumbElements.push({
+      "@type": "ListItem",
+      "position": 4,
+      "name": metadata.title,
+      "item": postUrl,
+    });
+  } else {
+    breadcrumbElements.push({
+      "@type": "ListItem",
+      "position": 3,
+      "name": metadata.title,
+      "item": postUrl,
+    });
+  }
+
+  const breadcrumbJsonLd = {
+    "@type": "BreadcrumbList",
+    "@id": `${postUrl}#breadcrumb`,
+    "itemListElement": breadcrumbElements,
+  };
+
+  // 3. Strict FAQ Schema Logic (only if valid Q&A blocks exist)
+  const faqBlock = body.find(
+    (block: any) => block.type === "list" && Array.isArray(block.items)
+  );
+  const faqItems: string[] = faqBlock ? faqBlock.items : [];
+
+  const validQuestions = faqItems
+    .map((item) => {
+      const cleanItem = item.replace(/\*\*/g, "").trim();
       const parts = cleanItem.split("?");
-      
-      // 3. Extract Question (everything before the first ?)
+      if (parts.length < 2) return null;
+
       const question = parts[0].trim();
-      
-      // 4. Extract Answer (everything after the first ?), 
-      // or use the whole item if no ? is found as a fallback
-      const answer = parts.slice(1).join("?").trim() || item;
+      const answer = parts.slice(1).join("?").trim();
 
-      return {
-        "@type": "Question",
-        "name": question + "?",
-        "acceptedAnswer": { 
-          "@type": "Answer", 
-          "text": answer 
+      if (question.length >= 6 && answer.length >= 10) {
+        return {
+          "@type": "Question",
+          "name": `${question}?`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": answer,
+          },
+        };
+      }
+      return null;
+    })
+    .filter(Boolean);
+
+  const faqJsonLd =
+    validQuestions.length > 0
+      ? {
+          "@type": "FAQPage",
+          "@id": `${postUrl}#faq`,
+          "mainEntity": validQuestions,
         }
-      };
-    }).filter(q => q.name.length > 5 && q.acceptedAnswer.text.length > 0) // Extra safety
-  } : null;
+      : null;
 
-  // --- 3. Combine into a Schema Graph ---
-  // This is the cleanest way for Google to read multiple schemas
+  // 4. Combined Schema Graph
   const jsonLdGraph = {
     "@context": "https://schema.org",
-    "@graph": [articleJsonLd, faqJsonLd].filter(Boolean)
+    "@graph": [articleJsonLd, breadcrumbJsonLd, faqJsonLd].filter(Boolean),
   };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph) }}
+        dangerouslySetInnerHTML={{
+          __html: safeJsonLd(jsonLdGraph),
+        }}
       />
-   <BlogClientWrapper metadata={cleanMetadata} body={body} related={relatedForUI} />
+      <BlogClientWrapper
+        metadata={cleanMetadata}
+        body={body}
+        related={relatedForUI}
+      />
     </>
   );
-};
-
-export default SingleBlogPage;
+}

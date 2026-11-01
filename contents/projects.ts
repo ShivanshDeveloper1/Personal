@@ -70,7 +70,7 @@ export const projects: Project[] = [
       "Framer Motion",
     ],
     githubLink: "",
-    demoLink: "https://saharanpur-charitable-hospital.vercel.app",
+    demoLink: "https://www.schari.in",
     image: "/projects/saharanpur-charitable-hospital.png",
     city: "Saharanpur, India",
     flagship: false,

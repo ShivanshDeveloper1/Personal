@@ -11,7 +11,7 @@ export default function LayoutWrapper({
   const pathname = usePathname();
 
   // Hide navbar on specific page
-  const hideNavbar = pathname === "/neet-result-predictor";
+  const hideNavbar = pathname === "/admin";
 
   return (
     <>

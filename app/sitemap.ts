@@ -3,9 +3,10 @@ import { MetadataRoute } from "next";
 import { locations } from "@/data/locations";
 import { projects } from "@/contents/projects";
 import { SITE_URL } from "@/lib/site";
+import { Blog } from "@/models/Blog";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-10-29");
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const lastModified = new Date("2026-11-01");
 
   // Static site pages
   const staticPages: MetadataRoute.Sitemap = [
@@ -54,8 +55,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${SITE_URL}/blogs`,
       lastModified,
-      changeFrequency: "weekly",
-      priority: 0.7,
+      changeFrequency: "daily",
+      priority: 0.8,
     },
     {
       url: `${SITE_URL}/download`,
@@ -81,5 +82,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  return [...staticPages, ...projectUrls, ...locationUrls];
+  // Dynamic blog posts from MongoDB
+  const blogDocs = await Blog.getSitemapData();
+  const blogUrls: MetadataRoute.Sitemap = blogDocs.map((post) => ({
+    url: `${SITE_URL}/blogs/${post.slug}`,
+    lastModified: post.updatedAt ? new Date(post.updatedAt) : post.publishDate ? new Date(post.publishDate) : lastModified,
+    changeFrequency: post.contentType === "pillar" ? "weekly" : "monthly",
+    priority: post.contentType === "pillar" ? 0.9 : 0.8,
+  }));
+
+  return [...staticPages, ...projectUrls, ...locationUrls, ...blogUrls];
 }

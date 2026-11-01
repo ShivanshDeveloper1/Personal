@@ -1,5 +1,5 @@
 import mongoose, { Schema, model, models } from "mongoose";
-import  dbConnect  from "@/lib/db"; // Adjust path if your mongodb.ts is somewhere else!
+import dbConnect from "@/lib/db";
 
 // 1. Schema Definition
 const blogSchema = new Schema(
@@ -8,21 +8,35 @@ const blogSchema = new Schema(
       metadata: {
         slug: { type: String, required: true, index: true, unique: true },
         title: { type: String, required: true },
-       contentType: {
-  type: String,
-  enum: ["pillar", "supporting", "standalone"],
-  default: "standalone",   //Wherether pillar supporting article or standalone article
-},
-pillarSlug: {
-  type: String,
-  default: null,
-  index: true,     //For a supporting article, stores the slug of its main pillar article.
-},
-relatedSlugs: {
-  type: [String],
-  default: [],  //Stores the slugs of other articles that are genuinely related and worth recommending.
-},
-        category: String,
+        primaryKeyword: {
+          type: String,
+          unique: true,
+          sparse: true,
+          trim: true,
+          index: true,
+        },
+        contentType: {
+          type: String,
+          enum: ["pillar", "supporting", "standalone"],
+          default: "standalone",
+        },
+        pillarSlug: {
+          type: String,
+          default: null,
+          index: true,
+        },
+        relatedSlugs: {
+          type: [String],
+          default: [],
+        },
+        tldr: {
+          type: String,
+          default: "",
+        },
+        category: {
+          type: String,
+          default: "Website Cost & ROI",
+        },
         tags: { type: [String], default: [] },
         publishDate: String,
         readTimeMinutes: Number,
@@ -32,27 +46,20 @@ relatedSlugs: {
         },
         summary: String,
 
-        // 👇 NEW: Author Field (Safe for old posts too)
         author: {
-          name: { type: String, default: "Shivansh" },
-          url: { type: String, default: "https://saharanpurprice.in/about" },
+          name: { type: String, default: "Shivansh Singh" },
+          url: { type: String, default: "https://webcontractor.in/about" },
         },
       },
-      body: { type: Array, default: [] },   //MOngoose is not restricting each item into a specific structure . frontend is deciding how to show the paragraoh an dheading thise thigns okayownwards here .
+      body: { type: Array, default: [] },
     },
   },
-  { timestamps: true, strict: false },
+  { timestamps: true, strict: false }
 );
 
-
-// Mongoose pluralizes names automatically.
 // 2. Model Singleton
 const BlogModel =
   models.Portfolio || model("Portfolio", blogSchema, "Portfolio");
-
-// Here how my blog is workign and going to work okay in this eapplication
-// UI → API Route → Blog Service → MongoDB    This eis the weay
-
 
 const CARD_PROJECTION = {
   _id: 0,
@@ -60,6 +67,9 @@ const CARD_PROJECTION = {
   "post.metadata.title": 1,
   "post.metadata.summary": 1,
   "post.metadata.category": 1,
+  "post.metadata.contentType": 1,
+  "post.metadata.pillarSlug": 1,
+  "post.metadata.primaryKeyword": 1,
   "post.metadata.publishDate": 1,
   "post.metadata.readTimeMinutes": 1,
   "post.metadata.featuredImage": 1,
@@ -72,6 +82,9 @@ function toCard(doc: any) {
     title: m.title as string,
     summary: (m.summary ?? "") as string,
     category: (m.category ?? "") as string,
+    contentType: (m.contentType ?? "standalone") as string,
+    pillarSlug: (m.pillarSlug ?? null) as string | null,
+    primaryKeyword: (m.primaryKeyword ?? "") as string,
     publishDate: (m.publishDate ?? "") as string,
     readTimeMinutes: (m.readTimeMinutes ?? 0) as number,
     image: (m.featuredImage?.url ?? "") as string,
@@ -80,8 +93,6 @@ function toCard(doc: any) {
 }
 
 export type BlogCard = ReturnType<typeof toCard>;
-
-
 
 export class Blog {
   static async save(blogData: any | any[]) {
@@ -94,28 +105,40 @@ export class Blog {
     return { success: true };
   }
 
-static async list(limit = 8, skip = 0) {
-  await dbConnect();
+  static async list(limit = 8, skip = 0) {
+    await dbConnect();
+    const results = await BlogModel.find({})
+      .sort({ "post.metadata.publishDate": -1 })
+      .skip(skip)
+      .limit(limit)
+      .lean()
+      .exec();
 
-  const count = await BlogModel.countDocuments();
-  // console.log("Total docs in collection:", count);
+    return results.map(serializeDoc);
+  }
 
-  const results = await BlogModel.find({})
-    .sort({ "post.metadata.publishDate": -1 })
-    .skip(skip)
-    .limit(limit)
-    .lean()
-    .exec();
+  static async listAll() {
+    await dbConnect();
+    const results = await BlogModel.find({})
+      .sort({ "post.metadata.publishDate": -1 })
+      .lean()
+      .exec();
 
-  // console.log("Raw data from DB:", results);
+    return results.map(serializeDoc);
+  }
 
-  return results.map(serializeDoc);
-}
+  static async getPillars(): Promise<BlogCard[]> {
+    await dbConnect();
+    const docs = await BlogModel.find(
+      { "post.metadata.contentType": "pillar" },
+      CARD_PROJECTION
+    )
+      .sort({ "post.metadata.publishDate": -1 })
+      .lean()
+      .exec();
 
-
-
-
-
+    return docs.map(toCard);
+  }
 
   static async getBySlug(slug: string) {
     await dbConnect();
@@ -129,7 +152,55 @@ static async list(limit = 8, skip = 0) {
     return serializeDoc(result);
   }
 
-  // ✅ ADD THIS
+  static async updateBySlug(originalSlug: string, blogData: any) {
+    await dbConnect();
+    const updated = await BlogModel.findOneAndUpdate(
+      { "post.metadata.slug": originalSlug },
+      { $set: { post: blogData.post } },
+      { new: true }
+    )
+      .lean()
+      .exec();
+
+    if (!updated) return null;
+    return { success: true, doc: serializeDoc(updated) };
+  }
+
+  static async checkKeywordConflict(
+    keyword: string,
+    excludeSlug?: string
+  ): Promise<{ conflict: boolean; post?: { title: string; slug: string } }> {
+    const clean = (keyword || "").trim();
+    if (!clean) return { conflict: false };
+
+    await dbConnect();
+    const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const query: any = {
+      "post.metadata.primaryKeyword": { $regex: new RegExp(`^${escaped}$`, "i") },
+    };
+
+    if (excludeSlug) {
+      query["post.metadata.slug"] = { $ne: excludeSlug };
+    }
+
+    const existing: any = await BlogModel.findOne(query, {
+      "post.metadata.title": 1,
+      "post.metadata.slug": 1,
+    })
+      .lean()
+      .exec();
+
+    if (!existing) return { conflict: false };
+
+    return {
+      conflict: true,
+      post: {
+        title: existing?.post?.metadata?.title || "Existing Post",
+        slug: existing?.post?.metadata?.slug || "",
+      },
+    };
+  }
+
   static async deleteBySlug(slug: string) {
     await dbConnect();
     return await BlogModel.findOneAndDelete({
@@ -137,10 +208,38 @@ static async list(limit = 8, skip = 0) {
     });
   }
 
+  static async getSitemapData() {
+    try {
+      await dbConnect();
+      const docs = await BlogModel.find(
+        {},
+        {
+          "post.metadata.slug": 1,
+          "post.metadata.contentType": 1,
+          "post.metadata.publishDate": 1,
+          updatedAt: 1,
+        }
+      )
+        .lean()
+        .exec();
 
-  // Get several cards by slug in ONE query (using $in).
-  // ❌ Slow way: loop and call getBySlug() 3 times = 3 DB trips.
-  // ✅ Fast way: one query with $in.
+      return docs
+        .map((d: any) => {
+          const m = d?.post?.metadata ?? {};
+          return {
+            slug: m.slug as string,
+            contentType: (m.contentType ?? "standalone") as string,
+            publishDate: (m.publishDate ?? "") as string,
+            updatedAt: d?.updatedAt ? new Date(d.updatedAt).toISOString() : null,
+          };
+        })
+        .filter((d: any) => Boolean(d.slug));
+    } catch (err) {
+      console.error("Failed to fetch sitemap blog data:", err);
+      return [];
+    }
+  }
+
   static async getCardsBySlugs(slugs: string[]): Promise<BlogCard[]> {
     if (!slugs.length) return [];
     await dbConnect();
@@ -149,25 +248,22 @@ static async list(limit = 8, skip = 0) {
       { "post.metadata.slug": { $in: slugs } },
       CARD_PROJECTION
     )
-      .lean() // plain JS objects (faster than full Mongoose documents)
+      .lean()
       .exec();
 
-    // $in does NOT keep order, so we re-order to match the slugs array
-    // (so YOUR order in relatedSlugs is respected).
     const bySlug = new Map(docs.map((d: any) => [d.post.metadata.slug, toCard(d)]));
     return slugs.map((s) => bySlug.get(s)).filter(Boolean) as BlogCard[];
   }
 
-  // All "supporting" articles that belong to a pillar (except the current one).
   static async getSupportingByPillar(
     pillarSlug: string,
     excludeSlug: string,
-    limit = 4
+    limit = 12
   ): Promise<BlogCard[]> {
     await dbConnect();
     const docs = await BlogModel.find(
       {
-        "post.metadata.pillarSlug": pillarSlug, // this field is indexed in your schema 👍
+        "post.metadata.pillarSlug": pillarSlug,
         "post.metadata.slug": { $ne: excludeSlug },
       },
       CARD_PROJECTION
@@ -179,8 +275,6 @@ static async list(limit = 8, skip = 0) {
     return docs.map(toCard);
   }
 
-  // Fallback: same-category articles (used when relatedSlugs is empty,
-  // so the bottom section is never blank).
   static async getByCategory(
     category: string,
     excludeSlugs: string[],
@@ -202,42 +296,33 @@ static async list(limit = 8, skip = 0) {
     return docs.map(toCard);
   }
 
-  // 🎯 ONE function the page calls. It decides what to show based on contentType.
   static async getRelatedBundle(m: any) {
-    // ⚠️ IMPORTANT: .lean() SKIPS schema defaults!
-    // Old posts in your DB may not have contentType at all,
-    // so we default to "standalone" ourselves with ??
     const type: string = m.contentType ?? "standalone";
     const slug: string = m.slug;
 
-    // ⚡ SPEED TRICK #2: Promise.all runs both queries AT THE SAME TIME
-    // instead of one after another.
     const [sidebar, related] = await Promise.all([
-      // Sidebar part (pillar logic)
       (async () => {
         if (type === "supporting" && m.pillarSlug) {
           const [pillarArr, siblings] = await Promise.all([
             this.getCardsBySlugs([m.pillarSlug]),
-            this.getSupportingByPillar(m.pillarSlug, slug, 3),
+            this.getSupportingByPillar(m.pillarSlug, slug, 5),
           ]);
           return { pillar: pillarArr[0] ?? null, cluster: siblings };
         }
         if (type === "pillar") {
           return {
             pillar: null,
-            cluster: await this.getSupportingByPillar(slug, slug, 4),
+            cluster: await this.getSupportingByPillar(slug, slug, 12),
           };
         }
         return { pillar: null, cluster: [] as BlogCard[] };
       })(),
 
-      // Bottom "recommended" part (relatedSlugs)
       this.getCardsBySlugs(
         (m.relatedSlugs ?? []).filter((s: string) => s !== slug).slice(0, 3)
       ),
     ]);
 
-    // Fallback if the author didn't fill relatedSlugs (or only filled 1)
     let more = related;
     if (more.length < 3) {
       const exclude = [
@@ -251,21 +336,7 @@ static async list(limit = 8, skip = 0) {
 
     return { pillar: sidebar.pillar, cluster: sidebar.cluster, more };
   }
-
-
-
-
-
-
-
 }
-
-
-
-
-
-
-
 
 function serializeDoc(doc: any) {
   return {
@@ -276,6 +347,3 @@ function serializeDoc(doc: any) {
     updatedAt: doc.updatedAt ? new Date(doc.updatedAt).toISOString() : null,
   };
 }
-
-
-
