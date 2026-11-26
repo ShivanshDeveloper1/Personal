@@ -39,8 +39,8 @@ export const videos = [
   },
    {
     id: 7,
-    title: "Promotional Video for  Web Development Client",
-    src: "https://res.cloudinary.com/dwsmfq81b/video/upload/v1782696937/Saharanpur_education_industry_biggest_opportunity._saharanpur_up11_education_teacher_sahara_eqsyck.mp4",
+    title: "A.I Video With (Claude)",
+    src: "https://res.cloudinary.com/dwsmfq81b/video/upload/v1795662184/FullStackWebDeveloper_eb8hsn.mp4",
     tag: "E-Commerce",
   },
     {
@@ -57,8 +57,8 @@ export const videos = [
   },
     {
     id: 10,
-    title: "Promotional Video for  Web Development Client",
-    src: "https://res.cloudinary.com/dwsmfq81b/video/upload/v1782696845/Biggest_Opportunity_of_the_Year_for_Class_12_In_the_month_of_May_you_can_earn_a_really_good_cmb2ji.mp4",
+    title: "Educational Video . How to get Clients",
+    src: "https://res.cloudinary.com/dwsmfq81b/video/upload/v1795662060/shivansh_webDeveloper_gd2s0b.mp4",
     tag: "E-Commerce",
   },
 ];
