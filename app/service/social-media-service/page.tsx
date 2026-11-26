@@ -59,7 +59,7 @@ const Page = () => {
             variants={textItemVariants}
             className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight"
           >
-            Best <span className="text-blue-400 dark:text-blue-400">Social Media Marketing Agency</span> For Leads, Growth, &amp; Results
+            Best <span className="text-blue-400 dark:text-blue-400">Social Media Marketing Agency</span> For Leads, Growth &amp; Results
           </motion.h1>
           
           <motion.span 
@@ -117,6 +117,10 @@ const Page = () => {
 
     </main>
                <SoacialEfforts />
+
+             
+
+
         </div>
   );
 };
