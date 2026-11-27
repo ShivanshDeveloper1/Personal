@@ -34,6 +34,6 @@ export const aiVideos: AiVideoItem[] = [
     title: "Saharanpur Website Launch",
     description: "An AI-assisted promotional video announcing a new website launch.",
     type: "AI-edited",
-    instagramUrl: "https://www.instagram.com/p/DgFfeXHBLD8/",
+    instagramUrl: "https://www.instagram.com/p/DgFfeXHBLD8/"  ,
   },
 ];
