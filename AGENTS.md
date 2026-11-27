@@ -1,4 +1,4 @@
-Create AGENTS.md in the project root. Do not touch any other file.
+<!-- Create AGENTS.md in the project root. Do not touch any other file.
 
 Write these as strict rules:
 
@@ -35,4 +35,4 @@ Write these as strict rules:
    - After each phase, show a summary: files touched, what to test, what's left.
 
 Also create AGENTS_PLAN.md with these empty sections:
-Project overview | Decisions log | Content architecture | Phase status | Files touched | Open questions | Handoff notes
+Project overview | Decisions log | Content architecture | Phase status | Files touched | Open questions | Handoff notes -->

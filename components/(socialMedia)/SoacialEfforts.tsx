@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { Anton } from "next/font/google";
 import { videos } from "@/data/VideoData";
+import AiAutomatedVideo from "./AiAutomatedVideo";
 
 const anton = Anton({
   subsets: ["latin"],
@@ -159,6 +160,12 @@ const SocialEfforts = () => {
           </div>
         </section>
       </div>
+
+
+      <div className="w-full">
+       <AiAutomatedVideo /> 
+
+</div>
     </main>
   );
 };
