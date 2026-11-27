@@ -4,7 +4,7 @@ import Link from "next/link";
 import { FaDownload, FaEye } from "react-icons/fa";
 
 export default function DownloadClient() {
-  const resumeUrl = "/resume.pdf";
+  const resumeUrl = "/Shivansh_resume_web_developer.pdf";
 
   const handleDownload = () => {
     const link = document.createElement("a");
