@@ -17,4 +17,10 @@ export const service = [
     description:
       "Google Business Profile setup & optimization to increase calls, visits and local rankings.",
   },
+  {
+    title: ["AI Video", "Automation"],
+    excerpt: "Custom AI workflows for video generation and editing.",
+    description:
+      "AI-powered video automation development for content generation, editing workflows, captions, motion graphics, and custom production systems.",
+  },
 ];

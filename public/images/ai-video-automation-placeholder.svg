@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720" role="img" aria-labelledby="title description">
+  <title id="title">AI video automation placeholder</title>
+  <desc id="description">Neutral placeholder image for an AI video automation workflow.</desc>
+  <rect width="960" height="720" fill="#0f172a"/>
+  <rect x="72" y="72" width="816" height="576" rx="32" fill="#111827" stroke="#475569" stroke-width="2"/>
+  <rect x="112" y="112" width="736" height="420" rx="20" fill="#1e293b"/>
+  <circle cx="480" cy="322" r="64" fill="#2563eb"/>
+  <path d="M462 284l78 38-78 38z" fill="#ffffff"/>
+  <rect x="112" y="568" width="736" height="16" rx="8" fill="#334155"/>
+  <rect x="112" y="568" width="260" height="16" rx="8" fill="#2563eb"/>
+  <text x="480" y="650" fill="#94a3b8" font-family="Arial, sans-serif" font-size="24" text-anchor="middle">Replace with AI Video Automation workflow image</text>
+</svg>
