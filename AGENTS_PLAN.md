@@ -104,4 +104,13 @@ Refactor the existing AI Video Automation service into the `/services/ai-video-a
 - Mark every non-Claude record with `status: "dummy"`.
 - Keep the Claude + CapCut record as the only actual existing content record.
 
+## Stage 6 completion
+
+- Fixed service-card links to use each service record's existing `slug`.
+- Added `app/services/ai-video-automation/[slug]/page.tsx`, reusing the existing shared subpage component for data slugs without a static route.
+- Preserved all existing service slugs, content, design, SEO metadata, and static routes.
+- Files changed: `app/services/ai-video-automation/page.tsx`, `app/services/ai-video-automation/[slug]/page.tsx`, and `AGENTS_PLAN.md`.
+- Verification: `npm run build` passed. Production HTTP checks confirmed all seven existing slugs render their own expected heading, all seven card links are present, and an unknown slug returns 404.
+- Open questions for this routing fix: none.
+
 ## Handoff notes for the next phase

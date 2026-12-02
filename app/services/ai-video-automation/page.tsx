@@ -185,11 +185,7 @@ export default function AIVideoAutomationPage() {
                 .map((service) => (
                   <Link
                     key={service.slug}
-                    href={
-                      service.status === "available"
-                        ? "/services/ai-video-automation/capcut-automation"
-                        : `/services/ai-video-automation/${service.slug}`
-                    }
+                    href={`/services/ai-video-automation/${service.slug}`}
                     className="rounded-2xl border border-slate-200 p-6 transition-colors hover:border-indigo-400 hover:bg-indigo-50/40 dark:border-slate-800 dark:hover:border-indigo-500 dark:hover:bg-indigo-950/30"
                   >
                     <h3 className="mt-2 text-lg font-bold">{service.cardTitle}</h3>
