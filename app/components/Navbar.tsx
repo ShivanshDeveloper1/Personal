@@ -33,8 +33,8 @@ export default function Navbar() {
       subMenu: [
         { href: "/service/social-media-service", label: "Social Media Marketing" },
         { href: "/service/web-development", label: "Web Development" },
-        { href: "/service/ai-video-automation", label: "AI Video Automation" },
-        { href: "/service/ai-video-automation/claude-capcut", label: "Claude + CapCut Automation" },
+        { href: "/services/ai-video-automation", label: "AI Video Automation" },
+        { href: "/services/ai-video-automation/capcut-automation", label: "Claude + CapCut Automation" },
       ],
     },
     { href: "/projects", label: "Projects" },
