@@ -354,8 +354,8 @@ export const aiAutomationServices: AIAutomationService[] = [
       },
     ],
     internalLinks: [
-      { label: "AI Video Automation", href: "/services/ai-video-automation" },
-      { label: "Claude + CapCut Automation", href: "/services/ai-video-automation/capcut-automation" },
+      { label: "AI Video Automation", href: "/service/ai-video-automation" },
+      { label: "Claude + CapCut Automation", href: "/service/ai-video-automation/capcut-automation" },
     ],
     ctas: [{ label: "Discuss this workflow", href: "/contact" }],
     metadataTitle: "Automated Video Editing Services",
@@ -463,8 +463,8 @@ export const aiAutomationServices: AIAutomationService[] = [
       },
     ],
     internalLinks: [
-      { label: "AI Video Automation", href: "/services/ai-video-automation" },
-      { label: "Podcast to Shorts", href: "/services/ai-video-automation/podcast-to-shorts" },
+      { label: "AI Video Automation", href: "/service/ai-video-automation" },
+      { label: "Podcast to Shorts", href: "/service/ai-video-automation/podcast-to-shorts" },
     ],
     ctas: [{ label: "Discuss reels automation", href: "/contact" }],
     metadataTitle: "AI Reels Automation",
@@ -577,8 +577,8 @@ export const aiAutomationServices: AIAutomationService[] = [
       },
     ],
     internalLinks: [
-      { label: "AI Video Automation", href: "/services/ai-video-automation" },
-      { label: "AI Reels Automation", href: "/services/ai-video-automation/ai-reels-automation" },
+      { label: "AI Video Automation", href: "/service/ai-video-automation" },
+      { label: "AI Reels Automation", href: "/service/ai-video-automation/ai-reels-automation" },
     ],
     ctas: [{ label: "Discuss podcast automation", href: "/contact" }],
     metadataTitle: "Podcast to Shorts Automation Service",
@@ -686,8 +686,8 @@ export const aiAutomationServices: AIAutomationService[] = [
       },
     ],
     internalLinks: [
-      { label: "AI Video Automation", href: "/services/ai-video-automation" },
-      { label: "AI Reels Automation", href: "/services/ai-video-automation/ai-reels-automation" },
+      { label: "AI Video Automation", href: "/service/ai-video-automation" },
+      { label: "AI Reels Automation", href: "/service/ai-video-automation/ai-reels-automation" },
     ],
     ctas: [{ label: "Discuss YouTube automation", href: "/contact" }],
     metadataTitle: "YouTube Video Automation Workflow",
@@ -795,8 +795,8 @@ export const aiAutomationServices: AIAutomationService[] = [
       },
     ],
     internalLinks: [
-      { label: "AI Video Automation", href: "/services/ai-video-automation" },
-      { label: "Automated Video Editing", href: "/services/ai-video-automation/automated-video-editing" },
+      { label: "AI Video Automation", href: "/service/ai-video-automation" },
+      { label: "Automated Video Editing", href: "/service/ai-video-automation/automated-video-editing" },
     ],
     ctas: [{ label: "Discuss B-roll automation", href: "/contact" }],
     metadataTitle: "AI B-roll Automation",
@@ -961,9 +961,9 @@ export const aiAutomationServices: AIAutomationService[] = [
       },
     ],
     internalLinks: [
-      { label: "AI Video Automation", href: "/services/ai-video-automation" },
-      { label: "Automated Video Editing", href: "/services/ai-video-automation/automated-video-editing" },
-      { label: "Claude + CapCut Automation", href: "/services/ai-video-automation/capcut-automation" },
+      { label: "AI Video Automation", href: "/service/ai-video-automation" },
+      { label: "Automated Video Editing", href: "/service/ai-video-automation/automated-video-editing" },
+      { label: "Claude + CapCut Automation", href: "/service/ai-video-automation/capcut-automation" },
     ],
     ctas: [
       { label: "Discuss a Claude + Remotion workflow", href: "/contact" },

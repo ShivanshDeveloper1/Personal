@@ -53,19 +53,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     },
     {
-      url: `${SITE_URL}/services`,
+      url: `${SITE_URL}/service`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${SITE_URL}/services/ai-video-automation`,
+      url: `${SITE_URL}/service/ai-video-automation`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${SITE_URL}/services/ai-video-automation/capcut-automation`,
+      url: `${SITE_URL}/service/ai-video-automation/capcut-automation`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.8,

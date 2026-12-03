@@ -27,5 +27,12 @@
 ## WORKING STYLE
 - Plan first and wait for approval before writing implementation code.
 - Keep changes small and reviewable.
-- Do not install dependencies without approval.
+<!-- - Do not install dependencies without approval. -->
 - After each phase, summarize touched files, test targets, and remaining work.
+
+## UNUSED FILE ALERT
+- If you naturally notice a potentially unused, obsolete, or unnecessary file while working, mention it in the final summary.
+- Do not perform extra searches, checks, or investigations to verify it.
+- Do not open, edit, move, or delete such files.
+- Simply report the file path and why it caught your attention as **Potentially Unused File**.
+- Leave further investigation and decisions to me.
