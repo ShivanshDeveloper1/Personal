@@ -5,7 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
 import { AnimatePresence, easeOut, motion } from "framer-motion";
-import { Project } from "@/types";
+import {
+  Project,
+  ProjectSocialMediaItem,
+} from "@/types";
 
 interface Props {
   project: Project;
@@ -27,6 +30,42 @@ export default function ProjectDetailClient({ project }: Props) {
   const technologies = Array.isArray(project.technologies)
     ? project.technologies
     : [];
+
+  const socialMediaItems =
+    project.socialMedia?.items
+      ?.map((item) => {
+        try {
+          const url = new URL(item.instagramUrl);
+          if (
+            url.protocol !== "https:" ||
+            !["instagram.com", "www.instagram.com"].includes(url.hostname)
+          ) {
+            return null;
+          }
+
+          const match = url.pathname.match(
+            /^\/(reel|reels|p)\/([A-Za-z0-9_-]+)\/?/
+          );
+          if (!match) return null;
+
+          const route = match[1] === "reels" ? "reel" : match[1];
+          return {
+            ...item,
+            embedUrl: `https://www.instagram.com/${route}/${match[2]}/embed/`,
+            originalUrl: `https://www.instagram.com/${route}/${match[2]}/`,
+          };
+        } catch {
+          return null;
+        }
+      })
+      .filter(
+        (
+          item
+        ): item is ProjectSocialMediaItem & {
+          embedUrl: string;
+          originalUrl: string;
+        } => item !== null
+      ) ?? [];
 
   return (
     <motion.article
@@ -234,31 +273,113 @@ export default function ProjectDetailClient({ project }: Props) {
         </section>
       )}
 
+      {project.slug === "saharanpur-charitable-hospital" &&
+        project.socialMedia &&
+        socialMediaItems.length > 0 && (
+          <section
+            aria-labelledby="healthcare-social-media-heading"
+            className="relative overflow-hidden rounded-3xl border border-indigo-200 bg-gradient-to-br from-indigo-950 via-slate-950 to-blue-950 px-5 py-10 text-white sm:px-8 md:px-10"
+          >
+            <header className="mx-auto max-w-3xl text-center">
+              <p className="mb-3 text-sm font-bold uppercase tracking-[0.24em] text-blue-300">
+                Social media case study
+              </p>
+              <h2
+                id="healthcare-social-media-heading"
+                className="bg-gradient-to-r from-blue-300 via-cyan-200 to-indigo-300 bg-clip-text text-3xl font-extrabold tracking-tight text-transparent md:text-5xl"
+              >
+                {project.socialMedia.heading}
+              </h2>
+              <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-blue-100/80 md:text-base">
+                {project.socialMedia.description}
+              </p>
+            </header>
+
+            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {socialMediaItems.map((item) => (
+                <article
+                  key={item.originalUrl}
+                  className="overflow-hidden rounded-2xl border border-white/10 bg-white/5"
+                >
+                  <div className="relative aspect-[9/16] overflow-hidden bg-slate-900">
+                    <iframe
+                      src={item.embedUrl}
+                      title={`Instagram Reel: ${item.title}`}
+                      loading="lazy"
+                      allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                      allowFullScreen
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      className="absolute inset-0 h-full w-full border-0"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <h3 className="text-lg font-bold text-white">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-blue-100/75">
+                      {item.description}
+                    </p>
+                    <Link
+                      href={item.originalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex text-sm font-semibold text-cyan-200 underline decoration-cyan-400/50 underline-offset-4 hover:text-cyan-100"
+                    >
+                      View on Instagram
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
       {/* Freelance CTA Section for Lead Generation */}
       <aside
         aria-label="Hire Web Developer Call to Action"
         className="mt-12 p-8 rounded-2xl bg-gradient-to-r from-purple-900/20 via-zinc-900 to-black border border-purple-500/20 text-center space-y-4"
       >
         <h2 className="text-2xl font-bold text-white">
-          Need a Custom Web Application for Your Business?
+          {project.slug === "saharanpur-charitable-hospital"
+            ? "Need a Website for Your Hospital?"
+            : "Need a Custom Web Application for Your Business?"}
         </h2>
         <p className="text-zinc-400 max-w-xl mx-auto text-sm">
-          Shivansh Singh helps businesses across India and in Saharanpur &amp;
-          Dehradun build high-performance{" "}
-          <Link
-            href="/service/web-development"
-            className="text-purple-400 hover:text-purple-300 underline underline-offset-2"
-          >
-            Next.js, e-commerce, and MERN stack websites
-          </Link>
-          .
+          {project.slug === "saharanpur-charitable-hospital" ? (
+            <>
+              Discuss hospital or clinic website development, doctor profile pages,
+              appointment integrations, healthcare SEO and social media content with
+              Shivansh. Explore{" "}
+              <Link
+                href="/service/web-development"
+                className="text-purple-400 hover:text-purple-300 underline underline-offset-2"
+              >
+                web development services
+              </Link>
+              {" "}or get in touch for a project-specific quote.
+            </>
+          ) : (
+            <>
+              Shivansh Singh helps businesses across India and in Saharanpur &amp;
+              Dehradun build high-performance{" "}
+              <Link
+                href="/service/web-development"
+                className="text-purple-400 hover:text-purple-300 underline underline-offset-2"
+              >
+                Next.js, e-commerce, and MERN stack websites
+              </Link>
+              .
+            </>
+          )}
         </p>
         <div>
           <Link
             href="/contact"
             className="inline-block px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-full text-sm transition-all shadow-lg"
           >
-            Hire Me for Your Project
+            {project.slug === "saharanpur-charitable-hospital"
+              ? "Discuss Your Hospital Project"
+              : "Hire Me for Your Project"}
           </Link>
         </div>
       </aside>

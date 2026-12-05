@@ -134,3 +134,14 @@ Refactor the existing AI Video Automation service into the `/service/ai-video-au
 - Inspected but did not modify `app/sitemap.ts` as requested. It still lists `/service`, `/service/ai-video-automation`, and `/service/ai-video-automation/capcut-automation`; these plural URLs are no longer routed and therefore need sitemap attention if that is desired.
 - Verification: `npm run build` passed on Next.js 15.1.9; direct-route production request returned 200 without a redirect.
 - Files modified: `next.config.ts` and `AGENTS_PLAN.md`. No other files changed in this phase.
+
+## Stage 9 completion
+
+- Reworked only the Saharanpur Charitable Hospital project data and project-detail rendering.
+- Expanded the hospital case study into a developer-focused introduction, project overview, deliverables, healthcare SEO, technology and FAQ content.
+- Added data types for optional project-specific social-media content and Instagram Reel items.
+- Added official Instagram embed rendering to the shared ProjectDetailClient only when a valid Reel/Post URL exists for the hospital project.
+- Kept the social-media section hidden because the user requested to use placeholders for now and no real Reel URL was supplied.
+- Updated the hospital-specific CTA copy while preserving the existing shared component behavior for unrelated projects.
+- Planned facts that require confirmation remain absent or clearly qualified: exact hospital address details, five-doctor count, GBP review count, local competitors and MongoDB usage.
+- Files modified: `types/index.ts`, `contents/projects.ts`, `app/components/(project)/ProjectDetailClient.tsx`, and `AGENTS_PLAN.md`.

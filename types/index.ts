@@ -3,6 +3,19 @@ export interface ProjectSection {
   paragraph: string;
 }
 
+export interface ProjectSocialMediaItem {
+  title: string;
+  description: string;
+  instagramUrl: string;
+  thumbnail?: string;
+}
+
+export interface ProjectSocialMedia {
+  heading: string;
+  description: string;
+  items: ProjectSocialMediaItem[];
+}
+
 export interface Project {
   title: string;
   slug: string;
@@ -22,6 +35,7 @@ export interface Project {
   seoDescription?: string;
   focusKeywords?: string[];
   faqs?: { question: string; answer: string }[];
+  socialMedia?: ProjectSocialMedia;
   seo?: {
     secondaryKeywords?: string[];
   };

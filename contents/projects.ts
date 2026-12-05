@@ -2,14 +2,14 @@ import { Project } from "../types";
 
 export const projects: Project[] = [
     {
-    title: "Saharanpur Charitable Hospital Website",
+    title: "Hospital Website Development Case Study | Shivansh",
     slug: "saharanpur-charitable-hospital",
     seoTitle:
-      "Hospital Website Developer in India | Saharanpur Hospital Case Study",
+        "Hospital Website Development by Shivansh | Healthcare Case Study",
     seoDescription:
-      "Hospital website developer in India. Custom hospital website with online appointment booking, WhatsApp integration, mobile-friendly design, and SEO and AEO setup. Case study by Shivansh Singh.",
+        "Hospital website development case study by Shivansh Singh, including responsive design, doctor and department pages, appointment enquiries, WhatsApp integration and healthcare SEO.",
     description:
-      "A custom healthcare and multi-specialty hospital website built for Saharanpur Charitable Hospital. Covering nine medical specialties, the platform streamlines patient access with online appointment requests, instant WhatsApp booking integration, mobile-responsive department pages, and local healthcare SEO and AEO optimization.",
+        "I developed a complete, mobile-responsive website for Saharanpur Charitable Hospital & Research Institute, creating the hospital's first professional online presence and supporting its local search visibility in Saharanpur.",
     focusKeywords: [
       "hospital website developer",
       "hospital website development India",
@@ -22,43 +22,110 @@ export const projects: Project[] = [
     images: [],
     sections: [
       {
-        heading: "Multi-Specialty Hospital Website Designed for Patients",
+          heading: "Project Introduction",
         paragraph:
-          "Patients and families searching for medical care need immediate clarity without confusing navigation. We built a fast, accessible hospital website covering nine medical specialties—including orthopedics, gynecology, pediatrics, and general surgery—so patients can quickly find the right department and doctor information.",
+            "I am Shivansh, a freelance web developer who built the website for Saharanpur Charitable Hospital & Research Institute from the ground up. My work included the complete website development, healthcare-focused website content and search engine optimization. The primary goal was to create a clear online presence for patients in Saharanpur and present the hospital's five doctors and their relevant medical specializations.",
       },
       {
-        heading: "Online Appointment Booking & Direct WhatsApp Integration",
+          heading: "About the Healthcare Website Project",
         paragraph:
-          "To reduce front-desk phone bottlenecks and make scheduling effortless, the website features online appointment request forms alongside direct WhatsApp booking links, enabling patients to book consultations from any mobile or desktop page in a few taps.",
+            "The hospital needed its first professional website and a stronger local digital presence for people searching for healthcare services in Saharanpur. I worked on the content, information architecture and implementation around the hospital's doctors, medical departments and appointment enquiries, presenting relevant specialties without overstating services or facilities.",
       },
       {
-        heading: "Healthcare SEO & AEO Architecture for Local Patient Discovery",
+          heading: "What I Designed and Developed",
         paragraph:
-          "Engineered with semantic HTML, structured department pages, medical FAQs, and local search optimization so patients searching on Google or AI answer engines for specialists in Saharanpur can easily discover and contact the hospital.",
+            "The deliverables included responsive website UI, structured doctor profiles, medical department and specialty pages, website content, appointment request functionality and WhatsApp or contact integration. The implementation was organized to make it easier for patients to understand the available specialties and take the next step on a phone or desktop.",
+        },
+        {
+          heading: "Healthcare SEO and Local Search Optimization",
+          paragraph:
+            "I implemented healthcare-focused on-page SEO with clear headings, search-friendly metadata, location and service-related content, internal linking and descriptive doctor and department information. The project also required technical SEO and image optimization to support mobile discovery and usability. I separately managed the hospital's Google Business Profile and observed improved local search visibility; exact rankings and traffic changes have not been presented without measured evidence.",
+        },
+        {
+          heading: "Technology and Implementation",
+          paragraph:
+            "The website uses React and Next.js for a responsive, component-based experience, with Node.js handling application functionality, TanStack Query supporting data interactions and Nginx used in the deployment stack. Framer Motion was used for considered interface transitions. AI-assisted workflows were used to support parts of the development and content process with human review.",
       },
     ],
     faqs: [
       {
-        question: "How much does it cost to develop a custom hospital or clinic website in India?",
+          question: "Who developed the Saharanpur Charitable Hospital website?",
         answer:
-          "The cost of a hospital or clinic website depends on the number of medical specialty pages, doctor profile directories, online appointment booking workflows, WhatsApp integrations, and local SEO setup. Share your hospital's requirements with us for a clear, itemized quote.",
+            "I, Shivansh Singh, developed the website for Saharanpur Charitable Hospital & Research Institute. The project included website development, responsive UI, healthcare content and search engine optimization.",
       },
       {
-        question: "Can patients book doctor appointments online and via WhatsApp?",
+          question: "How much does it cost to develop a hospital website in India?",
         answer:
-          "Yes. We integrate both structured online appointment request forms and one-tap WhatsApp booking flows, allowing patients to select their required medical department and schedule visits directly from their smartphone.",
+            "A hospital website package can be tailored to the required pages and integrations. My proposed starting scope for a website with development, content and SEO is approximately ₹45,000. The final quotation should be confirmed against the exact number of pages, doctor profiles, forms and integrations needed.",
       },
       {
-        question: "Is the hospital website optimized for Google Local Search and AI answer engines (AEO)?",
+          question: "What features should a hospital website have?",
         answer:
-          "Yes. Every medical department page is built with clean metadata, structured schema markup, fast mobile loading speeds, and patient-focused FAQs so your hospital ranks higher on Google Maps, local search results, and AI search platforms.",
+            "A useful hospital website should include clear services, doctor profiles, department pages, contact details, appointment enquiries, mobile-responsive navigation, accessible information and basic technical and local SEO.",
       },
       {
-        question: "How does a professional website help grow a clinic or multi-specialty hospital?",
+          question: "Can you develop a website for a multi-specialty hospital?",
         answer:
-          "Today, patients search Google and AI assistants like ChatGPT for specific symptoms, treatments, and local specialists (such as orthopedics, gynecology, or pediatrics) before visiting a hospital. A well-structured, SEO- and AEO-optimized hospital website ensures your departments appear in those searches and converts visitors into booked patient appointments.",
+            "Yes. A multi-specialty hospital website can include structured department and specialty pages, doctor directories and appointment workflows while keeping the navigation clear for patients.",
+        },
+        {
+          question: "Do you provide healthcare SEO services?",
+          answer:
+            "Yes. Healthcare SEO can include keyword and search-intent research, page structure, metadata, internal linking, image optimization, technical SEO and location-focused content. Results vary and should be reviewed with measurable search data.",
+        },
+        {
+          question: "Can you optimize a hospital website for local Google searches?",
+          answer:
+            "Yes. Local optimization can involve location and service content, consistent business information, a Google Business Profile and a search-friendly website structure. I also managed the hospital's Google Business Profile for this case study.",
+        },
+        {
+          question: "Do you create doctor profile and department pages?",
+          answer:
+            "Yes. Doctor pages can present qualifications and specialties where verified, while department pages explain relevant services, commonly asked questions and the next step for patients.",
+        },
+        {
+          question: "Can you integrate an online appointment booking system?",
+          answer:
+            "Yes. I can implement appointment request forms, WhatsApp or contact links and workflows suited to the hospital's staff and scheduling process.",
+        },
+        {
+          question: "Do you provide AEO and GEO optimization?",
+          answer:
+            "I can apply the underlying SEO fundamentals that support clear extraction and discovery: useful answers, structured headings, descriptive content, technical accessibility and relevant page entities. I do not sell guaranteed AI citations or rankings.",
+        },
+        {
+          question: "Do you also manage healthcare social media and content?",
+          answer:
+            "Yes. I can produce and manage healthcare content such as doctor introduction videos, educational posts and short-form social media videos, subject to factual review and approval by the healthcare provider.",
       },
     ],
+      socialMedia: {
+        heading: "Healthcare Content & Social Media Production",
+        description:
+          "Beyond website development, I create and manage healthcare content for social media, including doctor introduction videos, healthcare awareness content and Instagram Reels.",
+   items: [
+  {
+    instagramUrl: "https://www.instagram.com/p/Dghuxf3Fexj/",
+    title: "Doctor Introduction - 1",
+    description: "I shoot multiple introduction videos like this for the hospital's doctors.",
+  },
+  {
+    instagramUrl: "https://www.instagram.com/p/Dfa-t3lTQPb/",
+    title: "Hospital Events and Programs",
+    description: "Creating content for hospital events, festivals like Diwali, and other special occasions.",
+  },
+  {
+    instagramUrl: "https://www.instagram.com/p/DfWUZQ0T0oo/",
+    title: "Patient Testimonial",
+    description: "Creating patient testimonials to build trust in the hospital.",
+  },
+  {
+    instagramUrl: "https://www.instagram.com/p/DfPM8ylCLtA/",
+    title: "Hospital Promotional Content",
+    description: "When doctors are busy and I need to create content, I use AI to help produce promotional videos for the hospital.",
+  },
+],
+      },
     details: ["Recently Updated", "Live Website"],
     categories: ["Hospital Website", "Healthcare", "Medical Services"],
     technologies: [
@@ -71,7 +138,7 @@ export const projects: Project[] = [
     ],
     githubLink: "",
     demoLink: "https://www.schari.in",
-    image: "/projects/saharanpur-charitable-hospital.png",
+    image: "/projects/hospitalWebsite.png",
     city: "Saharanpur, India",
     flagship: false,
     seo: {
