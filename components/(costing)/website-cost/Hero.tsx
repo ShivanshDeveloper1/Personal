@@ -77,7 +77,7 @@ export default function HeroAnimation() {
             variants={itemVariants}
             className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-xl leading-relaxed"
           >
-            Estimate your website development cost in India instantly. Calculate transparent freelance web developer pricing for business websites, e-commerce stores, WordPress, and custom Next.js &amp; MERN stack applications.
+            Estimate your website development cost in India instantly. Calculate transparent freelance web developer pricing for business websites, e-commerce stores, WordPress, and custom Next.js &amp; MERN stack applications and Ai-Automations.
           </motion.p>
 
           <motion.div variants={itemVariants}>

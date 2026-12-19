@@ -1,147 +1,228 @@
-## Project overview
+## Task: AI Auto Blog Generator — Planning
 
-Refactor the existing AI Video Automation service into the `/service/ai-video-automation` route hierarchy. Preserve existing Claude + CapCut content and component behavior while adding reusable service data and clearly marked dummy subpage content.
+### Status
+- Phase: Implementation in progress.
+- Code changes: AI dependencies and source implementation are complete; verification is in progress.
+- Final implementation approval: Received as `Implement`.
 
-## Decisions log
+### Inspection Findings
+- Existing admin routes: `app/admin/create-post`, `app/admin/edit-post/[slug]`, and the admin dashboard.
+- Existing editor: `app/admin/components/BlogForm.tsx`
+- Existing save mechanism:
+  - Create: `POST /api/blogs`
+  - Edit: `PUT /api/blogs/[slug]`
+  - Existing post retrieval: `GET /api/blogs/[slug]?fresh=1`
+- Existing live blog schema/storage: `models/Blog.ts`
+  - Document shape: `{ post: { metadata, body } }`
+  - Metadata includes slug, title, primaryKeyword, contentType, pillarSlug, relatedSlugs, tldr, category, tags, publishDate, readTimeMinutes, featuredImage, summary, and author.
+  - Body supports heading, paragraph, list, youtube, instagram, pdf, and html/editor blocks.
+- The requested `lib/blog.ts` file does not exist in this repository.
+- No existing Gemini or DeepSeek integration was found.
+- No LangChain or LangGraph packages are currently declared.
+- No Gemini or DeepSeek environment variable is currently configured.
+- Existing environment variables include MongoDB, Cloudinary, admin, mail, and public site/API configuration.
+- Existing `.agents/skills/` conventions were found, including `seo`, `seo-content`, and other frontmatter-based `SKILL.md` files.
+- The existing Cloudinary upload implementation belongs to the current editor and must remain untouched.
 
-- 2026-12-02: Stage 1 confirmed that the current implementation lives under `app/service/ai-video-automation/`.
-- 2026-12-02: Stage 1 confirmed the existing data source at `data/AI Automation/content.tsx`.
-- 2026-12-02: Stage 1 confirmed that no `app/service/` route currently exists.
-- 2026-12-02: Stage 2 approved extending the existing data shape without changing existing Claude + CapCut content.
-- 2026-12-02: Stage 2 approved moving the content source to `data/ai-automation/content.tsx`.
-- 2026-12-02: Stage 2 approved using `app/service/ai-video-automation/(components)/` for the migrated components.
+### Proposed Implementation Scope
+Create:
+- `app/admin/auto-blog/page.tsx`
+- `app/api/admin/auto-blog/route.ts`
+- `lib/ai/models.ts`
+- `lib/ai/blog-generation-workflow.ts`
+- `lib/ai/blog-output.ts`
+- `.agents/skills/personal-blog-writer/SKILL.md`
 
-## Content architecture
+Possible integration file:
+- `lib/blog.ts` may be needed only if the project decides to establish a canonical typed compatibility module; it must not replace or change the live Mongoose blog schema.
 
-- Main route: `/service/ai-video-automation`
-- CapCut route: `/service/ai-video-automation/capcut-automation`
-- Automated editing route: `/service/ai-video-automation/automated-video-editing`
-- AI reels route: `/service/ai-video-automation/ai-reels-automation`
-- Podcast shorts route: `/service/ai-video-automation/podcast-to-shorts`
-- YouTube automation route: `/service/ai-video-automation/youtube-video-automation`
-- AI B-roll route: `/service/ai-video-automation/ai-broll-automation`
+Modify:
+- `app/admin/components/AdminNav.tsx` — add only an Auto Blog navigation item.
+- `package.json` and lockfile — add only the LangChain Gemini/DeepSeek integrations and LangGraph dependencies required by the approved implementation.
 
-## Phase status
+Do not modify:
+- `models/Blog.ts`
+- `app/admin/edit-post/[slug]/page.tsx`
+- `app/admin/components/BlogForm.tsx`
+- Existing blog APIs and Cloudinary upload flow
+- Public blog pages
+- Database setup or authentication
 
-- Stage 1: complete — folder and file review without implementation changes.
-- Stage 2: complete — reusable schema and migration decisions approved.
-- Stage 3: stopped before implementation — user declined further SEO skill-file inspection before route work.
-- Stage 4: pending.
-- Stage 5: pending.
+### Architecture Plan
+- A server-only route will authenticate through `verifyAdminRequest`.
+- The route will receive only raw ideas and call one LangGraph-controlled workflow.
+- LangGraph will own provider selection, three-attempt Gemini retry, fallback to DeepSeek, and three-attempt DeepSeek retry.
+- LangChain will provide the Gemini and DeepSeek chat-model integrations.
+- Gemini will default to the requested Flash model string, while model names remain centralized and environment-overidable.
+- DeepSeek will remain disabled unless its API key and model configuration are present.
+- Retries will apply only to transient rate-limit, network, timeout, and provider/server failures.
+- Validation failures and malformed output will not receive blind retries.
+- Successful provider/model metadata will be returned separately from the generated document.
+- API keys and provider internals will stay server-side.
 
-## Files touched
+### Schema and Save Plan
+- Treat the live Mongoose document shape in `models/Blog.ts` as the canonical runtime schema.
+- Validate the AI output into the exact existing `{ post: { metadata, body } }` shape.
+- Generate only supported body block types: heading, paragraph, list, and no image block.
+- Set `featuredImage` to a null-compatible/empty existing structure and preserve manual image entry through the current editor.
+- Do not call `POST /api/blogs` during initial AI generation.
+- Do not create or modify a database record.
+- Do not publish or expose generated content on public blog routes.
+- Display the generated post as a reviewable result on the Auto Blog page.
+- Do not return a `/admin/edit-post/[slug]` link for unsaved content.
 
-- `AGENTS.md`
-- `AGENTS_PLAN.md`
+### SEO Skill Loading Plan
+- Read `/seo` and `/seo-content` as repository skill instructions during implementation.
+- Bundle concise, relevant skill guidance into `personal-blog-writer/SKILL.md`.
+- At generation time, server code will read the local skill file and prepend it to the model prompt.
+- This explicit file-read-and-prompt step avoids the ambiguity of treating local skill files as automatically active at runtime.
+- The workflow will not duplicate large SEO skill documents in application code.
 
-## Open questions
+### Environment Plan
+- Preserve all existing variables.
+- Gemini: reuse an existing Gemini/Google AI key when present. Prefer one canonical variable, `GEMINI_API_KEY`, and recognize an existing compatible key alias only if it already exists in the project; do not add duplicate configuration for the same credential.
+- Gemini model: `GEMINI_MODEL` as an optional override.
+- DeepSeek: add `DEEPSEEK_API_KEY`; propose `DEEPSEEK_MODEL` with `deepseek-chat` as default.
+- No OpenRouter or additional providers.
 
-- Should the existing content file remain at `data/AI Automation/content.tsx`, or should it be renamed/moved to `data/ai-automation/content.tsx`?
-- Which existing navigation or sitemap references need to be updated after route migration?
-- Is an `(components)` route group preferred for migrated AI Video Automation components?
+### Verification Targets
+- Next.js build and TypeScript validation.
+- Admin authentication on the new route.
+- Gemini success path.
+- Gemini maximum-three retry path.
+- DeepSeek fallback only when configured.
+- DeepSeek maximum-three retry path.
+- Clear no-fallback and invalid-output errors.
+- Generated payload matches existing body/block and metadata conventions.
+- Generated image fields remain empty/null.
+- New post appears in the existing admin dashboard and edit-post route.
+- Existing create/edit/public blog behavior remains unchanged.
 
-## Handoff notes for the next phase
+### Open Decision
+- Resolved: use `models/Blog.ts` as the canonical live schema.
+- Blocked: the existing editor is currently database-backed, while the blog schema and public APIs have no draft/published status.
+- Required: choose a handoff mechanism before implementation without changing the existing public publishing behavior.
 
-## Stage 3 completion
+### Available Handoff Options
+1. Generate and preview only.
+   - No save or edit link until the user chooses a separate explicit action.
+   - Requires no database or public publishing changes.
+2. Browser-only handoff to the existing create page.
+   - The generated payload is passed to `/admin/create-post` through session storage or another temporary client-side channel.
+   - It can prefill an editor, but this requires a controlled change to `app/admin/create-post/page.tsx` and/or `BlogForm.tsx`.
+   - The content remains unpublished until the existing `Publish Article` action explicitly saves and publicly exposes it.
+3. Add a real draft field and draft-aware APIs.
+   - Requires changes to `models/Blog.ts`, public blog queries, sitemap logic, create/edit behavior, and the editor.
+   - This conflicts with the current no-schema/no-database-change requirement.
 
-- Migrated the AI Video Automation implementation to `app/service/ai-video-automation/`.
-- Added `app/service/page.tsx`.
-- Added the `(components)` route group with the existing client components and a shared dummy subpage component.
-- Migrated Claude + CapCut content and page to `/service/ai-video-automation/capcut-automation`.
-- Moved centralized AI Automation data to `data/ai-automation/content.tsx`.
-- Deleted the old `app/service/ai-video-automation/` route and component files.
-- Deleted the old `data/AI Automation/content.tsx` file after preserving and extending the content.
-- Updated Navbar and sitemap references to the new public URLs.
+### Temporary Revision
+- The approved initial scope is generation, validation, provider fallback, preview, and browser-only handoff.
+- No post is saved automatically.
+- No direct `/admin/edit-post/[slug]` link is generated until a database-backed post exists.
+- Existing public blog pages and the existing publishing workflow remain untouched.
 
-## Stage 4 completion
+### Approved Browser-Only Editor Handoff
+- The Auto Blog route generates content and validates it against the exact payload shape used by `app/admin/components/BlogForm.tsx`.
+- The preview page stores the generated `{ post: { metadata, body } }` document in temporary `sessionStorage`.
+- The handoff is limited to the current browser tab/session and expires through normal session-storage behavior.
+- The `Continue Editing` or `Open in Create Post` button opens `/admin/create-post`.
+- `app/admin/create-post/page.tsx` is the only existing create-flow file that will read the temporary handoff.
+- `app/admin/components/BlogForm.tsx` receives the payload only as its existing `initialPost` prop in create mode.
+- No changes are made to the `BlogForm` save method: the existing `POST /api/blogs` action remains the only manual publication step.
+- Missing, invalid, or expired session-storage data falls back to a normal empty create form.
+- The temporary data is removed after successful handoff or ignored safely on failure.
+- No database record, public page, sitemap entry, or edit-post link is created during generation or handoff.
 
-- Added the SEO-focused main AI Video Automation landing page.
-- Added six subservice routes, including the live Claude + CapCut page and five dummy subpages.
-- Added breadcrumbs and internal links.
-- Marked dummy subpages with visible planning labels and `noindex` metadata.
+### Minimum Implementation Files
+Create:
+- `app/admin/auto-blog/page.tsx`
+- `app/api/admin/auto-blog/route.ts`
+- `lib/ai/model-config.ts`
+- `lib/ai/blog-generation-workflow.ts`
+- `lib/ai/blog-output.ts`
+- `lib/ai/blog-writing-skills.ts`
+- `.agents/skills/personal-blog-writer/SKILL.md`
 
-## Stage 5 verification
+Modify:
+- `app/admin/components/AdminNav.tsx` — add only the Auto Blog navigation link.
+- `app/admin/create-post/page.tsx` — read temporary browser data and pass it to `BlogForm` as `initialPost`.
+- `package.json` and the lockfile — add only approved LangChain, Gemini, DeepSeek, and LangGraph dependencies.
 
-- `npm run build` passed and generated all seven required public routes.
-- No old `/service/ai-video-automation` or `claude-capcut` references remain in `app/` or `data/`.
-- The focused TypeScript diagnostic check returned no errors in changed AI route/data files.
-- The full `npx tsc --noEmit` run remains blocked by existing `.next` and unrelated API-route diagnostics.
-- Git status confirms Social Media and Web Development implementation files were not modified.
+Do not modify:
+- `models/Blog.ts`
+- `app/admin/components/BlogForm.tsx`
+- `app/admin/edit-post/[slug]/page.tsx`
+- Existing blog API routes
+- Existing database or public publishing queries
+- Cloudinary upload implementation
+- Public blog pages
+- Authentication
 
-## Handoff notes for the next phase
+### Final Requirements Confirmed
+- [x] `models/Blog.ts` remains the canonical existing schema and is not created, modified, or replaced.
+- [x] Generation does not save or publish automatically and does not overwrite existing posts.
+- [x] Unsaved generated content is previewed on the Auto Blog page.
+- [x] Generated content is transferred to `/admin/create-post` using temporary `sessionStorage`.
+- [x] Existing Gemini environment configuration is reused where available.
+- [x] Gemini is first and limited to three total attempts.
+- [x] DeepSeek is fallback-only and limited to three total attempts.
+- [x] The runtime prompt includes instructions from `/seo`, `/seo-content`, and `.agents/skills/personal-blog-writer/SKILL.md`.
+- [x] `AdminNav.tsx` is modified only to add the Auto Blog navigation link.
+- [x] Existing editor, database schema, authentication, Cloudinary, public blog pages, and unrelated files remain unchanged.
 
-## Stage 2 schema proposal
+### Implementation Progress
+- Phase: Implementation complete; verification completed.
+- Dependencies: LangChain core, Google GenAI, OpenAI-compatible DeepSeek integration, LangGraph, and Zod installed.
+- Added:
+  - `app/admin/auto-blog/page.tsx`
+  - `app/api/admin/auto-blog/route.ts`
+  - `lib/ai/model-config.ts`
+  - `lib/ai/blog-generation-workflow.ts`
+  - `lib/ai/blog-output.ts`
+  - `lib/ai/blog-writing-skills.ts`
+  - `.agents/skills/personal-blog-writer/SKILL.md`
+- Modified:
+  - `app/admin/components/AdminNav.tsx` — Auto Blog navigation link only.
+  - `app/admin/create-post/page.tsx` — temporary `sessionStorage` handoff only.
+  - `package.json` and `package-lock.json` — approved dependencies only.
 
-- Preserve `data/AI Automation/content.tsx` initially unless the user approves a file move.
-- Extend the existing `AIAutomationService` shape with optional SEO and conversion fields rather than creating a second data system.
-- Proposed fields:
-  - `title`
-  - `slug`
-  - `status`
-  - `description`
-  - `primaryKeyword`
-  - `secondaryKeywords`
-  - `keywordClusters`
-  - `metadataTitle`
-  - `metadataDescription`
-  - `h1`
-  - `h2Sections`
-  - `h3Subsections`
-  - `hero`
-  - `problems`
-  - `solutions`
-  - `features`
-  - `benefits`
-  - `process`
-  - `useCases`
-  - `targetAudience`
-  - `faqs`
-  - `internalLinks`
-  - `ctas`
-  - `breadcrumbs`
-  - `relatedServices`
-- Keep existing fields such as `name`, `cardTitle`, `cardDescription`, `intro`, `sections`, `videoUrl`, and `ctas` only when they remain useful or are mapped into compatible fields.
-- Mark every non-Claude record with `status: "dummy"`.
-- Keep the Claude + CapCut record as the only actual existing content record.
+### Verification
+- Production build completed successfully.
+- `/admin/auto-blog` builds and is present in the route table.
+- `/api/admin/auto-blog` builds and rejects unauthenticated requests with HTTP 401.
+- Changed source files produced no filtered TypeScript diagnostics.
+- Full `tsc --noEmit` remains blocked by the pre-existing/selected `temporaryBog.tsx`, which is not valid TypeScript and is outside this implementation scope.
+- No database save call exists in the generation API or LangGraph workflow.
+- No public blog route or existing save API was modified.
+- Generated `featuredImage` is normalized to `null`.
 
-## Stage 6 completion
+### Handoff
+- The generation route returns a schema-compatible `{ post: { metadata, body } }` payload.
+- The Auto Blog page previews the payload and stores it in session storage for 30 minutes.
+- `Continue Editing` navigates to `/admin/create-post`.
+- The create-post page consumes and removes the temporary payload, then passes it to the existing `BlogForm` as `initialPost`.
+- The existing form submission remains the only save/publish action.
 
-- Fixed service-card links to use each service record's existing `slug`.
-- Added `app/service/ai-video-automation/[slug]/page.tsx`, reusing the existing shared subpage component for data slugs without a static route.
-- Preserved all existing service slugs, content, design, SEO metadata, and static routes.
-- Files changed: `app/service/ai-video-automation/page.tsx`, `app/service/ai-video-automation/[slug]/page.tsx`, and `AGENTS_PLAN.md`.
-- Verification: `npm run build` passed. Production HTTP checks confirmed all seven existing slugs render their own expected heading, all seven card links are present, and an unknown slug returns 404.
-- Open questions for this routing fix: none.
+## Website Cost SEO Content Update — 2026-12-19
 
-## Handoff notes for the next phase
+### Decisions
+- Target website development cost searches in India; retain one specific Saharanpur FAQ as a secondary local mention.
+- Use 2027 in the relevant FAQ copy and pricing-page metadata.
+- Treat the existing package-card prices as authoritative and align the FAQs to them.
+- Preserve the data shape and frontend structure; update copy only.
+- Keep the existing internal link to `/service/web-development` in the pricing page's FAQ section.
 
-## Stage 7 completion
+### Progress
+- Reworked package descriptions, deliverables, add-on descriptions, and FAQs in `data/website-cost/service.ts`.
+- Updated year references in `app/pricing/page.tsx`.
+- No structural or pricing-value changes were made.
 
-- Consolidated the AI Video Automation routes and `/service` index under `app/service/`; preserved Web Development and Social Media Service routes unchanged.
-- Moved the three AI automation components to `app/components/` and updated only their route imports.
-- Added rewrites in `next.config.ts` so existing `/service` URLs continue to resolve without browser redirects.
-- Kept `app/sitemap.ts` unchanged: its service entries already use the public canonical URLs, and the five noindex subpages remain excluded.
-- No service data, page copy, metadata, canonical values, JSON-LD, or internal links were changed.
-- Verification: `npm run build` passed on Next.js 15.1.9. Production checks returned 200 for the existing service URLs, preserved their canonical/robots metadata and JSON-LD, returned 404 for an unknown AI slug, confirmed the rewrites do not redirect, and confirmed sitemap coverage for indexable service URLs only.
-- Files moved: `app/service/page.tsx`; the AI automation parent, `[slug]`, and six named route pages; and the three AI automation components.
-- Files modified: `next.config.ts` and component imports in the moved AI route files. `app/sitemap.ts` required no change.
-- Open questions: none.
+### Verification
+- `git diff --check HEAD -- data/website-cost/service.ts app/pricing/page.tsx` passed.
+- Checked the scoped content and metadata for stale 2026 references and superseded FAQ price claims; none remain.
+- Full `npx tsc --noEmit --pretty false` is blocked by existing diagnostics in `temporaryBog.tsx`, outside this task.
+- ESLint could not run: no `eslint.config.*` is available, and the invoked ESLint 10 does not support the repository's current config setup. No dependencies or manifests were changed.
 
-## Stage 8 completion
-
-- Removed only the `/service` to `/service` rewrite rules from `next.config.ts`; left the existing `/resume` redirect and all other configuration intact.
-- Verified `/service/ai-video-automation` responds with HTTP 200 and no redirect. `/service/ai-video-automation` now responds with HTTP 404.
-- Inspected but did not modify `app/sitemap.ts` as requested. It still lists `/service`, `/service/ai-video-automation`, and `/service/ai-video-automation/capcut-automation`; these plural URLs are no longer routed and therefore need sitemap attention if that is desired.
-- Verification: `npm run build` passed on Next.js 15.1.9; direct-route production request returned 200 without a redirect.
-- Files modified: `next.config.ts` and `AGENTS_PLAN.md`. No other files changed in this phase.
-
-## Stage 9 completion
-
-- Reworked only the Saharanpur Charitable Hospital project data and project-detail rendering.
-- Expanded the hospital case study into a developer-focused introduction, project overview, deliverables, healthcare SEO, technology and FAQ content.
-- Added data types for optional project-specific social-media content and Instagram Reel items.
-- Added official Instagram embed rendering to the shared ProjectDetailClient only when a valid Reel/Post URL exists for the hospital project.
-- Kept the social-media section hidden because the user requested to use placeholders for now and no real Reel URL was supplied.
-- Updated the hospital-specific CTA copy while preserving the existing shared component behavior for unrelated projects.
-- Planned facts that require confirmation remain absent or clearly qualified: exact hospital address details, five-doctor count, GBP review count, local competitors and MongoDB usage.
-- Files modified: `types/index.ts`, `contents/projects.ts`, `app/components/(project)/ProjectDetailClient.tsx`, and `AGENTS_PLAN.md`.
+### Handoff
+- Confirm the service, hosting, and email package inclusions and renewal terms before publishing.
+- Search Console data was not reviewed; ranking impact should be measured after deployment.

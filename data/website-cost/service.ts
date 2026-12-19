@@ -28,10 +28,10 @@ export type CostItem = {
 
 export const Cost: CostItem[] = [
   {
-    title: 'Static/Information',
+    title: 'Static / Informational Website',
     Price: 5000,
-    description: 'Fast 1–4 page informational or landing website for small businesses, local shops, and startups.',
-    deliverables: 'Mobile-responsive UI, WhatsApp/call button, contact form, basic on-page SEO.',
+    description: 'A 1–4 page website to explain your services, share business information, and help customers contact you.',
+    deliverables: 'Responsive design, WhatsApp and click-to-call links, a contact form, and basic on-page SEO.',
     icon: FileCode,
     color: {
       bg: 'bg-blue-50/60',
@@ -45,8 +45,8 @@ export const Cost: CostItem[] = [
   {
     title: 'Dynamic Website',
     Price: 8000,
-    description: 'Dynamic business website with admin panel to update services, blogs, galleries, and inquiries.',
-    deliverables: 'Up to 5–8 pages, admin dashboard, dynamic content management, technical SEO setup.',
+    description: 'A business website with an admin panel for updating service pages, blog posts, galleries, and inquiries.',
+    deliverables: 'Up to 5–8 pages, an admin dashboard, content management, and technical SEO setup.',
     icon: Globe,
     color: {
       bg: 'bg-indigo-50/60',
@@ -60,8 +60,8 @@ export const Cost: CostItem[] = [
   {
     title: 'Corporate Website',
     Price: 25000,
-    description: 'Custom Next.js & MERN stack platform for established enterprises, coaching institutes, and B2B brands.',
-    deliverables: 'Custom architecture, role-based dashboards, high-speed SSR, schema markup & CRM/API integration.',
+    description: 'A custom Next.js or MERN platform for established businesses, coaching institutes, and B2B teams.',
+    deliverables: 'Custom architecture, role-based dashboards, server-side rendering (SSR), schema markup, and scoped CRM/API integrations.',
     icon: Building2,
     color: {
       bg: 'bg-purple-50/60',
@@ -75,8 +75,8 @@ export const Cost: CostItem[] = [
   {
     title: 'Portfolio Website',
     Price: 8000,
-    description: 'Personal brand & portfolio website for freelancers, doctors, architects, creators, and consultants.',
-    deliverables: 'Case study showcase, resume download, social media integration, fast mobile experience.',
+    description: 'A personal website to present your work, experience, and services to prospective clients or employers.',
+    deliverables: 'Case study showcase, resume download, social media links, and a responsive mobile experience.',
     icon: UserCheck,
     color: {
       bg: 'bg-emerald-50/60',
@@ -88,10 +88,10 @@ export const Cost: CostItem[] = [
     }
   },
   {
-    title: 'Ecommerce',
+    title: 'E-commerce Website',
     Price: 25000,
-    description: 'Complete online store to sell physical or digital products with automated payment & order management.',
-    deliverables: 'Product catalog, cart & checkout, Razorpay/UPI/Stripe gateway, admin order & inventory dashboard.',
+    description: 'An online store for physical or digital products, with checkout and tools to manage orders.',
+    deliverables: 'Product catalog, cart and checkout, Razorpay/UPI/Stripe payment options, and an admin order and inventory dashboard.',
     icon: ShoppingCart,
     color: {
       bg: 'bg-amber-50/60',
@@ -103,10 +103,10 @@ export const Cost: CostItem[] = [
     }
   },
   {
-    title: 'Wordpress',
+    title: 'WordPress Website',
     Price: 12000,
-    description: 'CMS-based business or blog website with easy content editing and essential SEO plugins.',
-    deliverables: 'Custom theme setup, responsive layout, speed optimization, contact forms & security setup.',
+    description: 'A WordPress business or blog website with a content management system for publishing and editing pages.',
+    deliverables: 'Theme setup, responsive layout, performance optimization, contact forms, and security setup.',
     icon: Layout,
     color: {
       bg: 'bg-cyan-50/60',
@@ -123,7 +123,7 @@ export const OtherService: CostItem[] = [
   {
     title: 'Domain',
     Price: 2000,
-    description: '1-year domain name registration (.com, .in, or .org) with DNS & SSL configuration.',
+    description: 'One-year domain registration for supported extensions such as .com, .in, or .org, with DNS and SSL configuration.',
     icon: Globe,
     color: {
       bg: 'bg-sky-50/60',
@@ -137,7 +137,7 @@ export const OtherService: CostItem[] = [
   {
     title: 'Hosting',
     Price: 4000,
-    description: '1-year high-speed cloud/VPS hosting with free SSL certificate and automated backups.',
+    description: 'One-year cloud/VPS hosting with SSL and automated backups. Confirm resource limits and renewal pricing for your project.',
     icon: Server,
     color: {
       bg: 'bg-violet-50/60',
@@ -149,9 +149,9 @@ export const OtherService: CostItem[] = [
     }
   },
   {
-    title: 'Official Email Ids',
+    title: 'Business Email',
     Price: 4500,
-    description: 'Professional business email setup (e.g., info@yourcompany.com) for brand credibility.',
+    description: 'Setup for professional email addresses using your domain, such as info@yourcompany.com.',
     icon: Mail,
     color: {
       bg: 'bg-rose-50/60',
@@ -166,28 +166,33 @@ export const OtherService: CostItem[] = [
 
 export const websiteCostFaqs = [
   {
-    question: "How much does website development cost in India in 2026?",
+    question: "How much does website development cost in India in 2027?",
     answer:
-      "Website development costs in India typically range from ₹5,000 for a basic static informational site, ₹8,000–₹12,000 for a dynamic business or portfolio website, and ₹21,999–₹25,000+ for a custom e-commerce store or corporate Next.js web application with an admin dashboard and payment gateway.",
+      "The 2027 prices listed in this calculator are ₹5,000 for a static or informational website, ₹8,000 for a dynamic website, ₹8,000 for a portfolio website, ₹12,000 for a WordPress website, and ₹25,000 each for a corporate website or e-commerce store. Your estimate may change with the page count, custom features, and integrations you need.",
   },
   {
-    question: "What is the cost of building an e-commerce website in India (online store banwane ka kharcha)?",
+    question: "How much does website development cost in Saharanpur in 2027?",
     answer:
-      "A professional e-commerce website in India starts between ₹21,999 and ₹25,000. This includes product catalog management, shopping cart, Razorpay/UPI/card payment gateway integration, order notifications, invoice generation, mobile-responsive design, and an admin panel.",
+      "For businesses in Saharanpur, this calculator lists website packages from ₹5,000 for a static or informational website to ₹25,000 for a corporate website or e-commerce store. The listed prices for dynamic, portfolio, and WordPress websites are ₹8,000, ₹8,000, and ₹12,000 respectively. Share your requirements to confirm the right scope and estimate.",
+  },
+  {
+    question: "What is the cost of an e-commerce website in India in 2027 (online store banwane ka kharcha)?",
+    answer:
+      "The e-commerce website package listed here is ₹25,000. It includes a product catalog, cart and checkout, Razorpay/UPI/Stripe payment options, and an admin dashboard for orders and inventory. The final scope depends on your product setup and any additional features or integrations.",
   },
   {
     question: "Why hire a freelance web developer in India instead of a large agency?",
     answer:
-      "Hiring an experienced freelance full-stack web developer like Shivansh Singh gives you direct communication with the engineer building your site, faster turnaround (7–14 days), modern Next.js & MERN stack architecture, and 40–60% lower development cost compared to traditional agencies with heavy overhead.",
+      "Working directly with Shivansh Singh lets you discuss requirements, scope, and implementation with the developer building your website. Compare proposals by deliverables, ongoing costs, and support—not only the starting price. Share your project brief to get an estimate based on the work required.",
   },
   {
-    question: "Are domain name, cloud hosting, and SSL included in website packages?",
+    question: "Are domain registration, hosting, and business email included in website packages?",
     answer:
-      "You can either bundle domain registration (₹2,000/yr), cloud hosting (₹4,000/yr), and official business emails (₹4,500/yr) in the calculator above, or choose our all-inclusive Standard (₹7,999) and E-Commerce (₹21,999) packages on the Web Development Services page which include 1 year of free domain, hosting, and SSL.",
+      "The calculator lists domain registration at ₹2,000 per year, hosting at ₹4,000 per year, and business email setup at ₹4,500. Package inclusions can differ, so check the Web Development Services page for the current details and confirm how long each service is included and what renewal charges apply.",
   },
   {
-    question: "How much does a custom Next.js, React, or MERN stack web application cost?",
+    question: "How much does a custom Next.js, React, or MERN web application cost in India in 2027?",
     answer:
-      "Custom Next.js and MERN stack web applications—such as coaching institute ERP portals, real estate platforms, booking systems, or AI-integrated SaaS dashboards—start at ₹25,000 and scale based on database complexity, user roles, and third-party API integrations.",
+      "The corporate website package using a custom Next.js or MERN stack is listed at ₹25,000. A custom application’s final quote depends on its database requirements, user roles, and third-party integrations; share the required features to confirm the project scope.",
   },
 ];

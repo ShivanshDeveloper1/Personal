@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     absolute:
-      "Website Development Cost Calculator India (2026) | Web Design Price & Packages",
+      "Website Development Cost Calculator India (2027) | Web Design Price & Packages",
   },
   description:
     "Calculate website development cost in India instantly. Transparent freelance web developer pricing for static sites (₹5,000), business websites (₹8,000), e-commerce stores (₹25,000), and custom Next.js applications.",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}/pricing`,
   },
   openGraph: {
-    title: "Website Development Cost Calculator India (2026) | Shivansh Singh",
+    title: "Website Development Cost Calculator India (2027) | Shivansh Singh",
     description:
       "Calculate accurate website development costs in India for business websites, e-commerce stores, WordPress, and custom Next.js web applications.",
     url: `${SITE_URL}/pricing`,
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Website Development Cost Calculator India (2026)",
+    title: "Website Development Cost Calculator India (2027)",
     description:
       "Estimate website design and development pricing in India for business sites, e-commerce stores, and custom web apps.",
     images: [`${SITE_URL}/Cost_Calculator/calculator.png`],
@@ -69,7 +69,7 @@ export default function Page() {
       {
         "@type": "WebApplication",
         "@id": `${SITE_URL}/pricing/#calculator`,
-        name: "Website Development Cost Calculator India (2026)",
+        name: "Website Development Cost Calculator India (2027)",
         url: `${SITE_URL}/pricing`,
         applicationCategory: "BusinessApplication",
         operatingSystem: "All",

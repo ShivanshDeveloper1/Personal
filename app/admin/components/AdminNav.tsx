@@ -11,6 +11,7 @@ import {
   LogOut,
   Loader2,
   Edit3,
+  WandSparkles,
 } from "lucide-react";
 
 export default function AdminNav() {
@@ -30,6 +31,12 @@ export default function AdminNav() {
       href: "/admin/create-post",
       icon: PlusCircle,
       active: pathname === "/admin/create-post",
+    },
+    {
+      label: "Auto Blog",
+      href: "/admin/auto-blog",
+      icon: WandSparkles,
+      active: pathname === "/admin/auto-blog",
     },
     ...(pathname.startsWith("/admin/edit-post")
       ? [
