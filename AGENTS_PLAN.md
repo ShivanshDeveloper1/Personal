@@ -226,3 +226,53 @@ Do not modify:
 ### Handoff
 - Confirm the service, hosting, and email package inclusions and renewal terms before publishing.
 - Search Console data was not reviewed; ranking impact should be measured after deployment.
+
+## Typography, Light-Theme Palette & SEO Render Update — 2026-12-26
+
+### Decisions
+- **2-Font System (Option A)**: `Space Grotesk` (`--font-space-grotesk`) for headings and `Inter` (`--font-inter`) for body copy, loaded via `next/font/google` with `display: "swap"` in `app/layout.tsx`. Legacy font token aliases (`--font-jakarta`, `--font-archivo`, `--font-archivo-black`, `--font-inter`) in `app/globals.css` map cleanly to the 2-font system so untouched pages stay consistent without extra font downloads.
+- **Light Theme Only (Palette 1 — Royal Purple + Clean Off-White)**:
+  - Base `#fafafc`, Surface `#ffffff`, Primary `#6d28d9` (hover `#5b21b6`), Secondary `#ede9fe` (strong `#8b5cf6`), Accent `#0ea5e9`, Text `#0f172a`, Muted `#475569`, Border `#e2e8f0`.
+  - Disabled Tailwind v4 `dark:` variant activation globally via `@custom-variant dark (&:where([data-dark-disabled="true"]));` and `color-scheme: light` in `app/globals.css` so neither `.dark` nor OS dark mode triggers dark styles on untouched pages.
+  - Kept `<ThemeProvider>` mounted in `app/layout.tsx` to avoid runtime errors in untouched components that may call `useTheme()`.
+- **Global Responsive Typography**: Added `clamp()` + `rem` responsive scale, `line-height` (`1.12–1.35` headings, `1.7` body), and `letter-spacing` in `@layer base` in `app/globals.css`.
+- **SEO & LCP Fix**: Removed `initial={{ opacity: 0 }}` Framer Motion wrappers from `app/components/Hero.tsx` (converted to a Server Component) and `app/components/(project)/ProjectsClient.tsx` so above-the-fold `<h1>`, `<h2>`, `<p>`, and project cards render immediately in SSR HTML without JS-hydration delay.
+- **Permanent Rules**: Added Light Theme Only, `globals.css` Color Tokens, and Global Responsive Typography rules to `AGENTS.md`.
+
+### Touched Files
+- `app/layout.tsx`
+- `app/globals.css`
+- `app/components/Hero.tsx`
+- `app/components/(project)/ProjectsClient.tsx`
+- `AGENTS.md`
+- `AGENTS_PLAN.md`
+
+### Verification
+- `npx tsc --noEmit --pretty false` filtered to all touched files (`app/layout.tsx`, `app/components/Hero.tsx`, `app/components/(project)/ProjectsClient.tsx`, `app/page.tsx`, `app/projects/page.tsx`) produced zero diagnostics.
+- `git diff --check HEAD -- app/layout.tsx app/globals.css app/components/Hero.tsx "app/components/(project)/ProjectsClient.tsx" AGENTS.md AGENTS_PLAN.md` passed with exit code 0.
+
+### Handoff
+- Untouched pages still contain legacy `dark:*` classes and hardcoded colors; per `AGENTS.md`, future phases should clean them up file-by-file as they are opened.
+- `app/context/ThemeContext.tsx` may become obsolete once all `useTheme()` consumers (such as navbar toggles) are removed in a future phase.
+
+## Navbar Theme Toggle & ThemeProvider Removal — 2026-12-26
+
+### Decisions
+- Confirmed via repository-wide reference search that only `app/components/Navbar.tsx` and `app/layout.tsx` referenced `ThemeContext`, `useTheme`, or `ThemeProvider`.
+- Removed the desktop and mobile Sun/Moon theme toggle buttons and `useTheme` hook from `app/components/Navbar.tsx`.
+- Removed all `dark:*` classes and replaced hardcoded gray/white/neutral colors in `app/components/Navbar.tsx` with `app/globals.css` semantic light-theme tokens (`bg-surface`, `text-text`, `text-muted`, `border-border`, `hover:bg-secondary/60`, `hover:text-primary`).
+- Removed `<ThemeProvider>` and its import from `app/layout.tsx`.
+- Deleted `app/context/ThemeContext.tsx` and the now-empty `app/context/` directory.
+
+### Touched Files
+- `app/components/Navbar.tsx`
+- `app/layout.tsx`
+- `app/context/ThemeContext.tsx` (deleted)
+- `AGENTS_PLAN.md`
+
+### Verification
+- `npx tsc --noEmit --pretty false` filtered to `Navbar.tsx`, `layout.tsx`, and any `ThemeContext`/`ThemeProvider`/`useTheme` references produced zero diagnostics.
+- `git diff --check HEAD -- app/components/Navbar.tsx app/layout.tsx AGENTS_PLAN.md` passed with exit code 0.
+
+### Handoff
+- Light theme is now the sole theme architecture with zero runtime theme-switching overhead.

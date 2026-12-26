@@ -1,35 +1,108 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #007aff;
-  --color-secondary: #6b7280;
-  --color-dark: #1f2937;
-  --color-light: #f9fafb;
-  --color-text: #000000;
-  --color-bg: #ffffff;
+  /* 4 Core Brand Colors — Light Theme Only (Royal Purple + Clean Off-White) */
+  --color-base: #fafafc;
+  --color-surface: #ffffff;
+  --color-primary: #6d28d9;
+  --color-primary-hover: #5b21b6;
+  --color-secondary: #ede9fe;
+  --color-secondary-strong: #8b5cf6;
+  --color-accent: #0ea5e9;
 
-  --font-sans: "Inter", sans-serif;
-  --font-archivo: var(--font-archivo-black-font);
+  /* Semantic Text & Border Tokens */
+  --color-text: #0f172a;
+  --color-muted: #475569;
+  --color-border: #e2e8f0;
 
-  --font-jakarta: var(--font-plus-jakarta);
-  --font-inter : var(--font-plus-inter);  
+  /* Compatibility Aliases mapped to Light Theme Palette */
+  --color-bg: #fafafc;
+  --color-light: #f3f0ff;
+  --color-dark: #0f172a;
 
+  /* 2-Font Typography System: Space Grotesk (Headings) + Inter (Body) */
+  --font-heading: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
 
-
-  --font-archivo-black: var(--font-archivo-black-font);
+  /* Compatibility Font Aliases for Untouched Pages */
+  --font-jakarta: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+  --font-inter: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-archivo: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+  --font-archivo-black: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
 
   --animation-fade-in: fadeIn 0.5s ease-in-out;
   --animation-slide-up: slideUp 0.5s ease-in-out;
 }
 
-@custom-variant dark (&:where(.dark, .dark *));
+/* Dark theme permanently disabled (prevents OS prefers-color-scheme or .dark activation) */
+@custom-variant dark (&:where([data-dark-disabled="true"]));
 
-a {
-  transition: all 0.2s ease;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+    background-color: var(--color-base);
+    color: var(--color-text);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: clamp(1rem, 0.35vw + 0.92rem, 1.125rem);
+    line-height: 1.7;
+    letter-spacing: -0.005em;
+    background-color: var(--color-base);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    color: var(--color-text);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 4.5vw + 1rem, 4rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+  }
+
+  h2 {
+    font-size: clamp(1.625rem, 2.8vw + 0.75rem, 2.75rem);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+  }
+
+  h3 {
+    font-size: clamp(1.25rem, 1.8vw + 0.6rem, 1.75rem);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+  }
+
+  h4 {
+    font-size: clamp(1.125rem, 1vw + 0.75rem, 1.375rem);
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    font-weight: 600;
+  }
+
+  p {
+    line-height: 1.7;
+    letter-spacing: -0.005em;
+  }
 }
 
-html{
-  scroll-behavior: smooth;
+a {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 @layer components {
@@ -42,15 +115,15 @@ html{
   }
 
   .btn-primary {
-    @apply bg-primary text-white hover:bg-primary/90;
+    @apply bg-primary text-white hover:bg-primary-hover;
   }
 
   .btn-secondary {
-    @apply bg-secondary text-white hover:bg-secondary/90;
+    @apply bg-secondary text-primary hover:bg-secondary-strong hover:text-white;
   }
 
   .section-title {
-    @apply text-3xl font-bold mb-8 text-center;
+    @apply font-heading font-bold mb-8 text-center text-text;
   }
 }
 
@@ -139,7 +212,7 @@ html{
 }
 
 .custom-shape-divider-top-1784462915 .shape-fill {
-    fill: #1000FF;
+    fill: var(--color-primary);
 }
 
 .custom-shape-divider-bottom-1784463762 {
@@ -160,7 +233,7 @@ html{
 }
 
 .custom-shape-divider-bottom-1784463762 .shape-fill {
-    fill: #8274FF;
+    fill: var(--color-secondary-strong);
 }
 
 @layer components{
@@ -169,9 +242,4 @@ html{
   }
 }
 
-/* use Plus Jakarta Sans or Outfit for headings and Inter for body text. */
-
-
-/* default leading 120% */
-
-/* Self-end works when parenti is flex-box okay */
+/* Typography: Space Grotesk (headings) + Inter (body), responsive via clamp() in @layer base */

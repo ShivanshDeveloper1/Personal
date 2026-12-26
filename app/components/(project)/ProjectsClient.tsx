@@ -4,16 +4,12 @@ import { projects } from "@/contents/projects";
 import Image from "next/image";
 import Link from "next/link";
 import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
-import { motion } from "framer-motion";
-import { fadeInUp, staggerContainer } from "@/utils/animations";
 
-// Fallback gradient palette for dynamic card backgrounds
+// Fallback gradient palette aligned with global brand tokens
 const DEFAULT_GRADIENTS = [
-  "bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500",
-  "bg-gradient-to-br from-blue-600 via-teal-500 to-emerald-400",
-  "bg-gradient-to-br from-rose-500 via-orange-500 to-amber-400",
-  "bg-gradient-to-br from-violet-600 via-purple-500 to-indigo-600",
-  "bg-gradient-to-br from-cyan-500 via-blue-600 to-indigo-700",
+  "bg-gradient-to-br from-primary via-secondary-strong to-accent",
+  "bg-gradient-to-br from-primary-hover via-primary to-secondary-strong",
+  "bg-gradient-to-br from-secondary-strong via-primary to-accent",
 ];
 
 export default function ProjectsClient() {
@@ -29,42 +25,29 @@ export default function ProjectsClient() {
   return (
     <section
       aria-labelledby="projects-portfolio-heading"
-      className="container max-w-7xl mx-auto py-16 px-4"
+      className="container max-w-7xl mx-auto py-16 px-4 bg-base"
     >
-      {/* Header Section */}
-      <motion.h1
+      {/* Header Section — immediately visible in SSR HTML for SEO & LCP */}
+      <h1
         id="projects-portfolio-heading"
-        className="text-4xl pt-24 md:text-5xl font-extrabold mb-4 text-center bg-gradient-to-r from-purple-500 via-indigo-500 to-blue-500 bg-clip-text text-transparent font-jakarta"
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
+        className="pt-24 mb-4 text-center bg-gradient-to-r from-primary via-secondary-strong to-accent bg-clip-text text-transparent"
       >
         Verified Production Work
-      </motion.h1>
+      </h1>
 
-      <motion.p
-        className="text-lg text-gray-500 dark:text-gray-400 mb-16 text-center max-w-2xl mx-auto leading-relaxed"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.1 }}
-      >
+      <p className="text-muted mb-16 text-center max-w-2xl mx-auto">
         Explore live client websites, custom e-commerce stores, coaching institute portals, and full-stack web applications built as part of my{" "}
         <Link
           href="/service/web-development"
-          className="text-indigo-600 dark:text-indigo-400 hover:underline font-medium"
+          className="text-primary hover:text-primary-hover hover:underline font-medium"
         >
           freelance web development services
         </Link>
         .
-      </motion.p>
+      </p>
 
       {/* Projects Grid */}
-      <motion.div
-        className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12"
-        variants={staggerContainer}
-        initial="initial"
-        animate="animate"
-      >
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12">
         {projects.map((project, index) => {
           const bgStyle =
             project.bgGradient ||
@@ -74,9 +57,8 @@ export default function ProjectsClient() {
             : [];
 
           return (
-            <motion.article
+            <article
               key={project.slug || index}
-              variants={fadeInUp}
               className="group flex flex-col"
             >
               {/* Outer Card wrapped in Next.js Link */}
@@ -92,14 +74,14 @@ export default function ProjectsClient() {
                   {/* Flagship Indicator Pin */}
                   {project.flagship && (
                     <div className="absolute top-6 left-6 z-20">
-                      <span className="px-3 py-1.5 text-xs font-bold rounded-full bg-gradient-to-r from-purple-600 to-pink-500 text-white shadow-lg shadow-pink-500/30 tracking-wider uppercase">
-                        🚀 Flagship System
+                      <span className="px-3 py-1.5 text-xs font-bold rounded-full bg-gradient-to-r from-primary to-accent text-surface shadow-lg tracking-wider uppercase">
+                        Flagship System
                       </span>
                     </div>
                   )}
 
                   {/* Inner Image Container */}
-                  <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl border border-white/20 bg-white dark:bg-gray-900">
+                  <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl border border-surface/30 bg-surface">
                     <Image
                       src={project.image || "/projects/main.png"}
                       alt={`${project.title} — ${project.categories?.join(", ") || "Web Development"} Case Study by Shivansh Singh`}
@@ -114,10 +96,10 @@ export default function ProjectsClient() {
                 {/* Data Context Area Below Image */}
                 <div className="mt-6 flex flex-col space-y-3 px-1 flex-grow justify-between">
                   <div>
-                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white transition-colors group-hover:text-indigo-500">
+                    <h2 className="text-2xl font-bold text-text transition-colors group-hover:text-primary">
                       {project.title}
                     </h2>
-                    <p className="text-gray-600 dark:text-gray-400 text-sm mt-2 leading-relaxed line-clamp-2">
+                    <p className="text-muted text-sm mt-2 line-clamp-2">
                       {project.description}
                     </p>
                   </div>
@@ -127,20 +109,20 @@ export default function ProjectsClient() {
                     {technologies.slice(0, 5).map((tech, techIndex) => (
                       <span
                         key={techIndex}
-                        className="px-2.5 py-1 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-md text-xs font-medium"
+                        className="px-2.5 py-1 bg-secondary text-primary rounded-md text-xs font-medium"
                       >
                         {tech}
                       </span>
                     ))}
                     {technologies.length > 5 && (
-                      <span className="px-2.5 py-1 bg-gray-50 dark:bg-gray-800/50 text-gray-500 dark:text-gray-400 rounded-md text-xs font-medium">
+                      <span className="px-2.5 py-1 bg-secondary/60 text-muted rounded-md text-xs font-medium">
                         +{technologies.length - 5}
                       </span>
                     )}
                   </div>
 
                   {/* Quick Link Actions (Using <button> instead of <a> to avoid nested anchor tags) */}
-                  <div className="flex gap-6 border-t border-gray-100 dark:border-gray-800 pt-4 mt-2">
+                  <div className="flex gap-6 border-t border-border pt-4 mt-2">
                     {project.githubLink && (
                       <button
                         type="button"
@@ -148,7 +130,7 @@ export default function ProjectsClient() {
                         onClick={(e) =>
                           handleExternalClick(e, project.githubLink!)
                         }
-                        className="flex items-center gap-1.5 text-sm font-semibold text-gray-500 hover:text-black dark:hover:text-white transition-colors"
+                        className="flex items-center gap-1.5 text-sm font-semibold text-muted hover:text-text transition-colors"
                       >
                         <FaGithub className="h-4 w-4" aria-hidden="true" />
                         <span>Source Code</span>
@@ -162,7 +144,7 @@ export default function ProjectsClient() {
                         onClick={(e) =>
                           handleExternalClick(e, project.demoLink)
                         }
-                        className="flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300 transition-colors"
+                        className="flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-hover transition-colors"
                       >
                         <span>Launch Live</span>
                         <FaExternalLinkAlt
@@ -174,10 +156,10 @@ export default function ProjectsClient() {
                   </div>
                 </div>
               </Link>
-            </motion.article>
+            </article>
           );
         })}
-      </motion.div>
+      </div>
     </section>
   );
 }

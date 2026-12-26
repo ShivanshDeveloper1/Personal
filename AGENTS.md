@@ -36,3 +36,8 @@
 - Do not open, edit, move, or delete such files.
 - Simply report the file path and why it caught your attention as **Potentially Unused File**.
 - Leave further investigation and decisions to me.
+
+## DESIGN SYSTEM, THEME & TYPOGRAPHY
+- **Light Theme Only**: Never add `dark:` Tailwind classes or dark-mode styles. Whenever working on any approved file, remove any existing `dark:` classes from that file.
+- **Colors from `app/globals.css`**: Always use the semantic color tokens defined in `app/globals.css` (`base`, `surface`, `primary`, `primary-hover`, `secondary`, `secondary-strong`, `accent`, `text`, `muted`, `border`). If you open an approved file that still uses hardcoded colors or `dark:` classes, report it to the user and ask for confirmation before updating it.
+- **Global Responsive Typography**: Rely on `app/globals.css` (`Space Grotesk` for headings, `Inter` for body, with responsive `clamp()` sizing, `line-height`, and `letter-spacing`) by default. Only add page-specific responsive typography overrides in a component/page when the global scale cannot handle that specific layout.

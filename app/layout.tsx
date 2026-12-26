@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { Archivo_Black, Geist, Geist_Mono, Plus_Jakarta_Sans, Inter } from "next/font/google";
+import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "./context/ThemeContext";
 import Footer from "./components/Footer";
 import Script from "next/script"; // ✅ Needed for Analytics & Schema
 import WhatsAppButton from "./components/common/WhatsAppButton";
@@ -9,30 +8,18 @@ import LayoutWrapper from "./components/LayoutWrapper";
 import { SITE_URL, safeJsonLd } from "@/lib/site";
 import CallButton from "./components/common/CallButton";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-});
-
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-plus-jakarta",
+  weight: ["500", "600", "700"],
+  variable: "--font-space-grotesk",
+  display: "swap",
 });
 
 const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-plus-inter",
-});
-
-const archivoBlack = Archivo_Black({
-  subsets: ["latin"],
-  variable: "--font-archivo-black-font",
-  weight: "400",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -166,7 +153,7 @@ export default function RootLayout({
       </head>
 
       <body
-        className={`bg-white transition-colors dark:bg-gray-900 dark:text-white ${plusJakarta.variable} ${inter.variable} ${geistSans.variable} ${geistMono.variable} ${archivoBlack.variable}`}
+        className={`bg-base text-text font-sans antialiased ${spaceGrotesk.variable} ${inter.variable}`}
       >
         {/* ✅ 1. Load Google Analytics Library */}
         <Script
@@ -184,13 +171,11 @@ export default function RootLayout({
           `}
         </Script>
 
-        <ThemeProvider>
-          <LayoutWrapper />
-          <main className="min-h-screen ">{children}</main>
-          <Footer />
-          <WhatsAppButton phoneNumber="917618550475" />
-          <CallButton phoneNumber="917618550475" />
-        </ThemeProvider>
+        <LayoutWrapper />
+        <main className="min-h-screen">{children}</main>
+        <Footer />
+        <WhatsAppButton phoneNumber="917618550475" />
+        <CallButton phoneNumber="917618550475" />
       </body>
     </html>
   );

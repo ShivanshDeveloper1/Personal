@@ -1,18 +1,11 @@
 "use client";
 import Link from "next/link";
-import {
-  SunIcon,
-  MoonIcon,
-  Bars3Icon,
-  XMarkIcon,
-} from "@heroicons/react/24/outline";
-import { useTheme } from "../context/ThemeContext";
+import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
 export default function Navbar() {
-  const { theme, toggleTheme } = useTheme();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [mobileSubMenuOpen, setMobileSubMenuOpen] = useState<string | null>(null);
 
@@ -45,18 +38,18 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="fixed w-full bg-white/80 dark:bg-dark/80 backdrop-blur-sm z-50 border-b border-gray-100 dark:border-gray-800">
+    <nav className="fixed w-full bg-surface/90 backdrop-blur-sm z-50 border-b border-border">
       <div className="container max-w-7xl mx-auto px-4">
         <div className="flex items-center justify-between h-16">
-         <Link href="/" className="group relative block h-7 overflow-hidden text-xl font-bold text-primary">
-  <span className="block transition-transform duration-300 group-hover:-translate-y-full">
-    Shivansh&trade;
-  </span>
+          <Link href="/" className="group relative block h-7 overflow-hidden text-xl font-heading font-bold text-primary">
+            <span className="block transition-transform duration-300 group-hover:-translate-y-full">
+              Shivansh&trade;
+            </span>
 
-  <span className="absolute inset-0 block translate-y-110 rotate-12 transition-transform duration-300 group-hover:translate-y-0 group-hover:rotate-0">
-    Shivansh&trade;
-  </span>
-</Link>
+            <span className="absolute inset-0 block translate-y-110 rotate-12 transition-transform duration-300 group-hover:translate-y-0 group-hover:rotate-0">
+              Shivansh&trade;
+            </span>
+          </Link>
 
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center space-x-8">
@@ -64,7 +57,7 @@ export default function Navbar() {
               <div key={item.href} className="relative group py-2">
                 <Link
                   href={item.href}
-                  className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary transition-colors"
+                  className="text-sm font-medium text-muted hover:text-primary transition-colors"
                 >
                   {item.label}
                 </Link>
@@ -75,17 +68,14 @@ export default function Navbar() {
                     absolute
                     left-0
                     top-full
-            
                     hidden
                     group-hover:block
                     min-w-[260px]
                     rounded-xl
-                    bg-white
-                    dark:bg-neutral-900
+                    bg-surface
                     shadow-2xl
                     border
-                    border-gray-200
-                    dark:border-neutral-800
+                    border-border
                     overflow-hidden
                     "
                   >
@@ -98,10 +88,8 @@ export default function Navbar() {
                         px-5
                         py-3
                         text-sm
-                        text-gray-700
-                        dark:text-gray-300
-                        hover:bg-gray-100
-                        dark:hover:bg-neutral-800
+                        text-text
+                        hover:bg-secondary/60
                         hover:text-primary
                         transition
                         "
@@ -113,25 +101,13 @@ export default function Navbar() {
                 )}
               </div>
             ))}
-
-            <motion.button
-              onClick={toggleTheme}
-              className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-            >
-              {theme === "dark" ? (
-                <SunIcon className="h-5 w-5 text-yellow-500" />
-              ) : (
-                <MoonIcon className="h-5 w-5 text-gray-600" />
-              )}
-            </motion.button>
           </div>
 
           {/* Mobile Menu Button */}
           <motion.button
-            className="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+            className="md:hidden p-2 rounded-lg text-text hover:bg-secondary/60 transition-colors"
             onClick={toggleMobileMenu}
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
           >
@@ -151,7 +127,7 @@ export default function Navbar() {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.3 }}
-              className="md:hidden overflow-hidden bg-white dark:bg-dark border-t dark:border-gray-800"
+              className="md:hidden overflow-hidden bg-surface border-t border-border"
             >
               <div className="py-4 space-y-2 px-2">
                 {menuItems.map((item, index) => (
@@ -166,7 +142,7 @@ export default function Navbar() {
                       <div>
                         <button
                           onClick={() => toggleMobileSubMenu(item.label)}
-                          className="flex items-center justify-between w-full py-2 px-4 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 transition-colors text-left font-medium"
+                          className="flex items-center justify-between w-full py-2 px-4 rounded-lg hover:bg-secondary/60 text-text transition-colors text-left font-medium"
                         >
                           <span>{item.label}</span>
                           <ChevronDown
@@ -175,7 +151,7 @@ export default function Navbar() {
                             }`}
                           />
                         </button>
-                        
+
                         <AnimatePresence>
                           {mobileSubMenuOpen === item.label && (
                             <motion.div
@@ -188,7 +164,7 @@ export default function Navbar() {
                                 <Link
                                   key={sub.href}
                                   href={sub.href}
-                                  className="block py-2 px-4 text-sm rounded-md text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-primary transition-colors"
+                                  className="block py-2 px-4 text-sm rounded-md text-muted hover:bg-secondary/60 hover:text-primary transition-colors"
                                   onClick={() => setIsMobileMenuOpen(false)}
                                 >
                                   {sub.label}
@@ -201,7 +177,7 @@ export default function Navbar() {
                     ) : (
                       <Link
                         href={item.href}
-                        className="block py-2 px-4 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-primary transition-colors font-medium"
+                        className="block py-2 px-4 rounded-lg text-text hover:bg-secondary/60 hover:text-primary transition-colors font-medium"
                         onClick={() => setIsMobileMenuOpen(false)}
                       >
                         {item.label}
@@ -209,44 +185,6 @@ export default function Navbar() {
                     )}
                   </motion.div>
                 ))}
-
-                {/* Special Prediction Button - Mobile */}
-                <motion.div
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: menuItems.length * 0.05 }}
-                  className="px-2 pt-2"
-                >
-            
-                </motion.div>
-
-                {/* Theme Toggle Mobile */}
-                <motion.div
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: (menuItems.length + 1) * 0.05 }}
-                  className="pt-2"
-                >
-                  <button
-                    onClick={() => {
-                      toggleTheme();
-                      setIsMobileMenuOpen(false);
-                    }}
-                    className="flex w-full items-center py-2 px-4 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 hover:text-primary transition-colors"
-                  >
-                    {theme === "dark" ? (
-                      <>
-                        <SunIcon className="h-5 w-5 mr-3 text-yellow-500" />
-                        Switch to Light Mode
-                      </>
-                    ) : (
-                      <>
-                        <MoonIcon className="h-5 w-5 mr-3 text-gray-600" />
-                        Switch to Dark Mode
-                      </>
-                    )}
-                  </button>
-                </motion.div>
               </div>
             </motion.div>
           )}
